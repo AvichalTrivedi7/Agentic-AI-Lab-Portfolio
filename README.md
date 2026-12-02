@@ -1,6 +1,6 @@
 # Agentic AI Lab Portfolio
 
-My lab work for **BDA403-6N Agentic AI** (B.Sc. Data Science, VI semester, CHRIST (Deemed to be University), Delhi NCR Campus).
+My lab work for **BDA403-6N Agentic AI**, B.Sc. Data Science and Artificial Intelligence (Hons.), VI semester, CHRIST (Deemed to be University), Delhi NCR Campus.
 Avichal Trivedi
 
 Each lab has its own folder with the code, a README on how to run it, output screenshots, my observations and a short reflection.
