@@ -19,7 +19,7 @@ client = OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com
 response = client.chat.completions.create(model="gemini-3.5-flash-lite", messages=[...])
 ```
 
-I did this because the OpenAI API has no free tier (every call is billed against prepaid credits), and the course plan allows free tiers where paid APIs are not available. To run the same code on OpenAI, remove `base_url` and change the model name. For Lab 1, creating custom GPTs is no longer possible on personal ChatGPT accounts, so I used Google AI Studio's system instructions instead. Full reasoning: [docs/DECISIONS.md](docs/DECISIONS.md).
+I did this because the OpenAI API has no free tier (every call is billed against prepaid credits), and the course plan allows free tiers where paid APIs are not available. To run the same code on OpenAI, remove `base_url` and change the model name. For Lab 1, creating custom GPTs is no longer possible on personal ChatGPT accounts, so I used Google AI Studio's system instructions instead.
 
 ## Setup
 
@@ -33,7 +33,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Then get a free API key from [Google AI Studio](https://aistudio.google.com) (Get API key), copy `.env.example` to `.env` and paste the key there:
+Then get a free API key from [Google AI Studio](https://aistudio.google.com) (Get API key), and create a file named `.env` in the repository folder with this one line:
 
 ```text
 GEMINI_API_KEY=your_key_here
@@ -44,7 +44,7 @@ On Google Colab, add the key under the key icon (Secrets) with the name `GEMINI_
 ## Keeping the key safe
 
 - The key is never written in any code file or notebook.
-- `.env` is listed in `.gitignore`, so git never uploads it. Only `.env.example` (with a placeholder) is in the repository.
+- `.env` stays on my laptop. Git is set to ignore it, so it is never uploaded.
 - On Colab the key lives in Colab Secrets, which are stored in my Google account, not in the notebook.
 
 ## Repository layout
@@ -52,13 +52,8 @@ On Google Colab, add the key under the key icon (Secrets) with the name `GEMINI_
 ```text
 README.md                  this file
 requirements.txt           openai, python-dotenv
-.env.example               template for the API key
-docs/
-  BRIEF.md                 the lab brief as given, plus the Lab Portfolio rubric
-  DECISIONS.md             every decision I made and why
-  STUDY_GUIDE.md           how everything works in plain words, and viva questions
-Lab1_Custom_Assistant/
-Lab2_Chat_Completions_API/
+Lab1_Custom_Assistant/     Lab 1: persona, test prompts, results, evaluation, screenshots
+Lab2_Chat_Completions_API/ Lab 2: notebook, terminal chat, outputs, screenshots
 ```
 
 ## AI use

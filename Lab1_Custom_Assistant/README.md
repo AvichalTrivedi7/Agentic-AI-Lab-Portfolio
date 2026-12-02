@@ -24,7 +24,7 @@ The final instructions are in [persona/instructions_v4.txt](persona/instructions
 
 ## Platform
 
-I built PyMentor in **Google AI Studio** (Build mode) with its System instructions box. The brief says "custom GPT", but creating custom GPTs is not possible on personal ChatGPT accounts any more, and Gemini Gems are being removed on 17 December 2026. AI Studio is free and has the same parts (instructions, model settings, a test chat), and it runs the same model I use in Lab 2. Details in [../docs/DECISIONS.md](../docs/DECISIONS.md).
+I built PyMentor in **Google AI Studio** (Build mode) with its System instructions box. The brief says "custom GPT", but creating custom GPTs is not possible on personal ChatGPT accounts any more, and Gemini Gems are being removed on 17 December 2026. AI Studio is free and has the same parts (instructions, model settings, a test chat), and it runs the same model I use in Lab 2.
 
 ## Implementation steps
 

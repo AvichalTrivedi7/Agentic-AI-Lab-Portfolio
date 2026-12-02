@@ -105,7 +105,7 @@ The notebook screenshots are from a second run on Google Colab on the same day, 
 - Memory is a list my program manages. A sliding window keeps requests small but forgets older details, which I could see in the `max_turns=2` test.
 - Errors are of two kinds: permanent ones (wrong key, wrong model) that must be reported, and temporary ones (429 rate limit, 503 overload, network) that are worth retrying after a wait.
 - The same code works with OpenAI and Gemini because Gemini offers an OpenAI-compatible endpoint, but the details differ (a wrong key is 400 on Gemini and 401 on OpenAI, and Gemini wraps the error message in a list).
-- API keys belong in Colab Secrets or a `.env` file listed in `.gitignore`, never in code.
+- API keys belong in Colab Secrets or a local `.env` file that git ignores, never in code.
 
 ## Reflection
 

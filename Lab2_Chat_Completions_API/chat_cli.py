@@ -29,7 +29,7 @@ def make_client():
     load_dotenv(HERE.parent / ".env")
     key = os.getenv("GEMINI_API_KEY")
     if not key:
-        raise SystemExit("GEMINI_API_KEY not found. Copy .env.example to .env and add your key.")
+        raise SystemExit("GEMINI_API_KEY not found. Create a .env file with the line GEMINI_API_KEY=your_key.")
     # max_retries=0: no silent retries inside the library; call_model does the retrying.
     return OpenAI(api_key=key, base_url=BASE_URL, max_retries=0)
 
