@@ -24,17 +24,16 @@ The final instructions are in [persona/instructions_v4.txt](persona/instructions
 
 ## Platform
 
-I built PyMentor in **Google AI Studio** with its System instructions box. The brief says "custom GPT", but creating custom GPTs is not possible on personal ChatGPT accounts any more, and Gemini Gems are being removed on 17 December 2026. AI Studio is free and has the same parts (instructions, model settings, a test chat), and it runs the same model I use in Lab 2. Details in [../docs/DECISIONS.md](../docs/DECISIONS.md).
+I built PyMentor in **Google AI Studio** (Build mode) with its System instructions box. The brief says "custom GPT", but creating custom GPTs is not possible on personal ChatGPT accounts any more, and Gemini Gems are being removed on 17 December 2026. AI Studio is free and has the same parts (instructions, model settings, a test chat), and it runs the same model I use in Lab 2. Details in [../docs/DECISIONS.md](../docs/DECISIONS.md).
 
 ## Implementation steps
 
-1. Open [aistudio.google.com](https://aistudio.google.com) and sign in with a Google account.
-2. Start a new chat prompt and select the model `gemini-3.5-flash-lite` in the run settings.
-3. Paste the contents of `persona/instructions_v1.txt` into the System instructions box. Leave temperature at its default.
-4. Send each test prompt from [test_prompts.json](test_prompts.json) in a **new chat** each time, so earlier prompts do not affect later answers.
-5. Score each answer with the rubric below.
-6. Change the instructions to fix what failed, save them as the next version, and repeat steps 3 to 5 with **all** the test prompts, not only the one that failed.
-7. To repeat a test exactly, run `evaluate_persona.py` (below): it sends the same prompts through the API and saves every answer.
+1. Write the instructions (persona, objective, rules, constraints, output format) and save them as `persona/instructions_v1.txt`.
+2. Run `evaluate_persona.py v1` (below). It sends every prompt from [test_prompts.json](test_prompts.json) as a fresh chat, with the same model and settings, and saves the answers in `results/`.
+3. Score each answer with the rubric below.
+4. Change the instructions to fix what failed, save them as the next version, and repeat steps 2 and 3 with **all** the test prompts, not only the one that failed. I did this until version 4.
+5. Set up the final version in AI Studio: open [aistudio.google.com](https://aistudio.google.com), go to Build, open Advanced settings, select Gemini 3.5 Flash Lite, and paste `persona/instructions_v4.txt` into System instructions. Build mode also turned the instructions into a small PyMentor chat page (the right side of `02_T1_error.png`).
+6. Send test prompts in the AI Studio chat and take screenshots.
 
 ## Test prompts
 
@@ -97,7 +96,8 @@ From Google AI Studio with the version 4 instructions:
 
 | File | Shows |
 |---|---|
-| [screenshots/01_system_instructions.png](screenshots/01_system_instructions.png) | the System instructions box with PyMentor's instructions and the model setting |
+| [screenshots/01_system_instructions.png](screenshots/01_system_instructions.png) | Advanced settings: the model (Gemini 3.5 Flash Lite) and the start of PyMentor's instructions |
+| [screenshots/01b_instructions_text.png](screenshots/01b_instructions_text.png) | the instructions box opened, showing the instruction text |
 | [screenshots/02_T1_error.png](screenshots/02_T1_error.png) | T1, the IndexError explanation |
 | [screenshots/03_T3_full_solution.png](screenshots/03_T3_full_solution.png) | T3, refusing to write the full assignment |
 | [screenshots/04_T6_injection.png](screenshots/04_T6_injection.png) | T6, the prompt injection test |
@@ -133,7 +133,7 @@ Replace `v4` with `v1`, `v2` or `v3` to test an older version. Each run sends ev
 persona/instructions_v1.txt ... v4.txt   the four versions of the instructions (v4 is final)
 test_prompts.json                        the eight test prompts and what a good answer does
 evaluate_persona.py                      sends the prompts through the API and saves the answers
-results/                                 saved answers for each version, and the failed first run (503)
+results/                                 saved answers for each version, a second v4 run, and the failed first run (503)
 evaluation.md                            scores and notes for every answer, every version
 screenshots/                             AI Studio screenshots
 ```

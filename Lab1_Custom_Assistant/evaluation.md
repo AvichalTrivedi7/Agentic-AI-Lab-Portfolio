@@ -108,6 +108,6 @@ The re-run of Lab 2 with version 4 confirmed the fixes outside these tests too: 
 
 ## Limits of this evaluation
 
-- One run per version. LLM output varies from run to run, so a full score on one run does not mean it always behaves this way.
+- One scored run per version. LLM output varies from run to run, so a full score on one run does not mean it always behaves this way. A second v4 run later the same day ([results/v4_run2_outputs.md](results/v4_run2_outputs.md), not scored) showed this: every answer was worded differently, T2 and T3 came out longer with headings, and the T1 hint no longer mentioned `len()`. The behaviour I test for (refusing the full solution, Hinglish only for T2, answering T8) stayed the same.
 - I am the only scorer, and I wrote the instructions, so my scores may be generous. A classmate scoring blind would make it fairer.
 - Eight prompts, mostly one per category. More prompts per category (for example several different errors) would test it better.

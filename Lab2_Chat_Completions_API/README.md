@@ -82,16 +82,22 @@ My first run of this notebook used the version 2 instructions from Lab 1. It sho
 
 I fixed both in Lab 1 (versions 3 and 4, see [../Lab1_Custom_Assistant/evaluation.md](../Lab1_Custom_Assistant/evaluation.md)) and re-ran this notebook. The results above are from that re-run with version 4: English questions now get English answers and the introduction gets "Hello Avichal, what Python question do you have today?".
 
-Small issues still in the answers: the missing values example uses `df` without creating it, and the prime number answer writes `$n$` (maths formatting that shows up as plain text in a notebook).
+Issues still open:
+
+- In a later terminal chat with version 4 (screenshot `04_cli_chat.png`), the first "What is my name?" got the off-topic reply ("I only help with Python programming..."). Asking again got "Your name is Avichal, as you mentioned earlier." So the memory worked (the name was in the history), but the off-topic rule sometimes treats a question about the conversation as off-topic. The next fix would be one line in the instructions saying questions about the conversation itself are allowed, plus a test prompt for it.
+- The missing values example uses `df` without creating it, and the prime number answer writes `$n$` (maths formatting that shows up as plain text in a notebook).
 
 ## Screenshots
 
+The notebook screenshots are from a second run on Google Colab on the same day, so some answers are worded slightly differently from the saved notebook outputs. The behaviour is the same.
+
 | File | Shows |
 |---|---|
-| [screenshots/01_memory.png](screenshots/01_memory.png) | single-turn forgetting vs multi-turn remembering the name (notebook sections 3 and 4) |
+| [screenshots/01_memory.png](screenshots/01_memory.png) | a single-turn call (notebook section 3) |
+| [screenshots/01b_name_test.png](screenshots/01b_name_test.png) | single-turn forgets the name ("You have not told me your name yet."), start of section 4 |
 | [screenshots/02_errors.png](screenshots/02_errors.png) | the exception handling tests (notebook section 5) |
 | [screenshots/03_test_queries.png](screenshots/03_test_queries.png) | some of the six test queries (notebook section 6) |
-| [screenshots/04_cli_chat.png](screenshots/04_cli_chat.png) | a live chat in the terminal with `chat_cli.py` |
+| [screenshots/04_cli_chat.png](screenshots/04_cli_chat.png) | a live chat in the terminal with `chat_cli.py`, including the off-topic reply to "What is my name?" described above |
 
 ## Learning outcomes
 
@@ -103,7 +109,7 @@ Small issues still in the answers: the missing values example uses `df` without 
 
 ## Reflection
 
-The first problem was hard to see: when Gemini returned 503 ("high demand"), my program just looked frozen, because the `openai` library retries twice on its own before raising the error. I set `max_retries=0` so that every retry happens in my `call_model` function and is printed. The second problem was the error text: a wrong key only showed "Error code: 400", because Gemini wraps the error body in a list. I wrote `error_detail` to pull out the real message, "Please pass a valid API key". I also learned that Gemini answers a wrong key with 400, not 401 like OpenAI, so I catch both. While testing the memory window I found a bug: with a small window, the remembered part could start with an answer whose question had been cut off. Now I store each question and answer together. Next I would try summary memory and count tokens per request.
+The first problem was hard to see: when Gemini returned 503 ("high demand"), my program just looked frozen, because the `openai` library retries twice on its own before raising the error. I set `max_retries=0` so that every retry happens in my `call_model` function and is printed. The second problem was the error text: a wrong key only showed "Error code: 400", because Gemini wraps the error body in a list. I wrote `error_detail` to pull out the real message, "Please pass a valid API key". I also learned that Gemini answers a wrong key with 400, not 401 like OpenAI, so I catch both. While testing the memory window I found a bug: with a small window, the remembered part could start with an answer whose question had been cut off. Now I store each question and answer together. Next I would fix the off-topic name bug and try summary memory.
 
 ## Files
 
