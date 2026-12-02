@@ -60,3 +60,7 @@ docs/
 Lab1_Custom_Assistant/
 Lab2_Chat_Completions_API/
 ```
+
+## AI use
+
+I used Claude's help in understanding and writing some aspects of the code, as well as in understanding and learning the labs efficiently.
