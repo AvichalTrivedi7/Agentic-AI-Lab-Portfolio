@@ -7,16 +7,16 @@ Each lab has its own folder with the code, a README on how to run it, output scr
 
 | Lab | Folder | What I built |
 |---|---|---|
-| 1 | [Lab1_Custom_Assistant](Lab1_Custom_Assistant/) | PyMentor, a custom Python tutor assistant with a persona, instructions and constraints, built in Google AI Studio, tested with six prompts and refined from version 1 to version 2 |
+| 1 | [Lab1_Custom_Assistant](Lab1_Custom_Assistant/) | PyMentor, a custom Python tutor assistant with a persona, instructions and constraints, built in Google AI Studio, tested with eight prompts and refined over four versions |
 | 2 | [Lab2_Chat_Completions_API](Lab2_Chat_Completions_API/) | The same assistant in Python with the Chat Completions API: secure key handling, single-turn and multi-turn chat, conversation memory and error handling |
 
 ## Which API I use, and why not OpenAI directly
 
-Both labs use the **Google Gemini API on the free tier** (model `gemini-3.8-flash`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code:
+Both labs use the **Google Gemini API on the free tier** (model `gemini-3.5-flash-lite`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code:
 
 ```python
 client = OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
-response = client.chat.completions.create(model="gemini-3.8-flash", messages=[...])
+response = client.chat.completions.create(model="gemini-3.5-flash-lite", messages=[...])
 ```
 
 I did this because the OpenAI API has no free tier (every call is billed against prepaid credits), and the course plan allows free tiers where paid APIs are not available. To run the same code on OpenAI, remove `base_url` and change the model name. For Lab 1, creating custom GPTs is no longer possible on personal ChatGPT accounts, so I used Google AI Studio's system instructions instead. Full reasoning: [docs/DECISIONS.md](docs/DECISIONS.md).

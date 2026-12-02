@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": "My code gives IndexError: list index out of range\n\nmarks = [78, 85, 91]\nfor i in range(1, 4):\n    print(marks[i])"
+  },
+  {
+    "role": "assistant",
+    "content": "This error happens when you try to access a position (index) in a list that does not exist. Python lists start counting at 0, so your list has indices 0, 1, and 2. \n\nThe issue is in your loop `range(1, 4)`. It tries to use the index `3`, which is outside your list size.\n\nTo fix this, check how many items are in your list and adjust your range so it stops before the list ends. You can use the `len()` function to find the size safely."
+  },
+  {
+    "role": "user",
+    "content": "Ok so if I change it to range(0, 3) will it work?"
+  },
+  {
+    "role": "assistant",
+    "content": "Yes, `range(0, 3)` will work because it generates the indices `0`, `1`, and `2`, which match the positions in your list. \n\nYou can also just write `range(3)` since Python starts at `0` by default. \n\nTry running your code with this change and see if it prints all the marks."
+  },
+  {
+    "role": "user",
+    "content": "Is there a cleaner way that does not need the index at all?"
+  },
+  {
+    "role": "assistant",
+    "content": "Yes, you can loop directly through the items in the list without using an index or `range()`. This is called iterating over the list directly, and it is considered cleaner and more Pythonic.\n\n```python\nfor mark in marks:\n    print(mark)\n```\n\nTry replacing your loop with this approach and see how it works."
+  }
+]

@@ -12,16 +12,16 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import (OpenAI, APIError, APIConnectionError, AuthenticationError,
-                    BadRequestError, RateLimitError)
+                    BadRequestError, InternalServerError, RateLimitError)
 
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 MAX_TURNS = 10
 MAX_INPUT_CHARS = 4000
 
 HERE = Path(__file__).resolve().parent
 # Same instructions as Lab 1, read from one file so the two labs never drift apart.
-SYSTEM_PROMPT = (HERE.parent / "Lab1_Custom_Assistant" / "persona" / "instructions_v2.txt").read_text(encoding="utf-8")
+SYSTEM_PROMPT = (HERE.parent / "Lab1_Custom_Assistant" / "persona" / "instructions_v4.txt").read_text(encoding="utf-8")
 
 
 def make_client():
@@ -30,7 +30,8 @@ def make_client():
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise SystemExit("GEMINI_API_KEY not found. Copy .env.example to .env and add your key.")
-    return OpenAI(api_key=key, base_url=BASE_URL)
+    # max_retries=0: no silent retries inside the library; call_model does the retrying.
+    return OpenAI(api_key=key, base_url=BASE_URL, max_retries=0)
 
 
 def error_detail(e):
@@ -52,7 +53,7 @@ def call_model(client, messages, retries=3):
         except (AuthenticationError, BadRequestError) as e:
             print(f"[Error {e.status_code}] Request rejected: {error_detail(e)}")
             return None  # a bad key or bad request will not fix itself, so no retry
-        except (RateLimitError, APIConnectionError) as e:
+        except (RateLimitError, InternalServerError, APIConnectionError) as e:
             if attempt == retries:
                 print(f"[Error] {type(e).__name__}, gave up after {retries} attempts.")
                 return None

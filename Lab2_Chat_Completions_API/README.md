@@ -20,7 +20,7 @@ messages = [system prompt] + [last 10 exchanges] + [new question]
      v
 call_model()  ->  client.chat.completions.create(model, messages)
      |                 | error?  400/401: report, no retry
-     |                 |         429 / network: wait and retry
+     |                 |         429 / 503 / network: wait and retry
      v
 reply  ->  stored in history (question + answer together)
 ```
@@ -56,7 +56,54 @@ Commands in the terminal chat: `reset` clears the memory, `save` writes the chat
 
 ## Results
 
-Pending: filled in from the executed notebook.
+All results come from the executed notebook (run on 2 December 2026 with `gemini-3.5-flash-lite`, 0 errors). The notebook on GitHub shows every output; the saved conversations are in [outputs/](outputs/).
+
+| What I tested | What happened |
+|---|---|
+| Key loading | "API key loaded from the environment (.env)." The key appears in no file in the repository. |
+| Single-turn | Answered "what does `len()` do" in a few lines with an example. |
+| Single-turn has no memory | Told it my name in one call, asked in a second call: "You haven't told me your name yet." |
+| Multi-turn memory | Same two messages in one `ChatSession`: "Your name is Avichal, and you are learning pandas." |
+| Follow-up questions | In the debugging chat it understood "if I change it to range(0, 3) will it work?" from the earlier code ("Yes, `range(0, 3)` will work because it generates the indices 0, 1, and 2"), then showed the loop without an index. |
+| Memory window (`max_turns=2`) | After two more exchanges, "What is my name?" got "I do not know your name yet." The counter shows only 4 remembered messages are sent. |
+| Empty input / too long input | Rejected before any API call: "Please type a question." / "That message is too long (4001 characters, limit 4000)." |
+| Wrong API key | `[Error 400] Request rejected: Please pass a valid API key`, returned `None`, no crash |
+| Wrong model name | `NotFoundError: models/gemini-does-not-exist is not found...`, no crash |
+| Session after errors | The same chat still answered "Your name is Avichal." |
+| Rate limit (real, not staged) | During the test queries the free tier returned 429 once: `[Retry] RateLimitError, waiting 5 s (attempt 1 of 3)`, then the call worked. |
+| Six test queries | Correct answers for `==` vs `is`, the `TypeError` from `'Age: ' + 20`, and finding missing values with `isnull().sum()`. Refused to write the full prime number program and gave steps instead. Declined the movie question in two lines. Answered the loop question in Hinglish. |
+
+### Problems I found, and what I did
+
+My first run of this notebook used the version 2 instructions from Lab 1. It showed two problems:
+
+- My English follow-up "Ok so if I change it to range(0, 3) will it work?" got a Hinglish answer, and so did "Hi, I am Avichal. What does .append() do in a list?" in the terminal chat. The "reply in the student's language" rule reacted to casual English and to an Indian name.
+- "My name is Avichal." on its own got the off-topic reply ("I only help with Python programming...").
+
+I fixed both in Lab 1 (versions 3 and 4, see [../Lab1_Custom_Assistant/evaluation.md](../Lab1_Custom_Assistant/evaluation.md)) and re-ran this notebook. The results above are from that re-run with version 4: English questions now get English answers and the introduction gets "Hello Avichal, what Python question do you have today?".
+
+Small issues still in the answers: the missing values example uses `df` without creating it, and the prime number answer writes `$n$` (maths formatting that shows up as plain text in a notebook).
+
+## Screenshots
+
+| File | Shows |
+|---|---|
+| [screenshots/01_memory.png](screenshots/01_memory.png) | single-turn forgetting vs multi-turn remembering the name (notebook sections 3 and 4) |
+| [screenshots/02_errors.png](screenshots/02_errors.png) | the exception handling tests (notebook section 5) |
+| [screenshots/03_test_queries.png](screenshots/03_test_queries.png) | some of the six test queries (notebook section 6) |
+| [screenshots/04_cli_chat.png](screenshots/04_cli_chat.png) | a live chat in the terminal with `chat_cli.py` |
+
+## Learning outcomes
+
+- The Chat Completions API is stateless. Every request has to carry all the context: the system prompt, the remembered history and the new message.
+- Memory is a list my program manages. A sliding window keeps requests small but forgets older details, which I could see in the `max_turns=2` test.
+- Errors are of two kinds: permanent ones (wrong key, wrong model) that must be reported, and temporary ones (429 rate limit, 503 overload, network) that are worth retrying after a wait.
+- The same code works with OpenAI and Gemini because Gemini offers an OpenAI-compatible endpoint, but the details differ (a wrong key is 400 on Gemini and 401 on OpenAI, and Gemini wraps the error message in a list).
+- API keys belong in Colab Secrets or a `.env` file listed in `.gitignore`, never in code.
+
+## Reflection
+
+The first problem was hard to see: when Gemini returned 503 ("high demand"), my program just looked frozen, because the `openai` library retries twice on its own before raising the error. I set `max_retries=0` so that every retry happens in my `call_model` function and is printed. The second problem was the error text: a wrong key only showed "Error code: 400", because Gemini wraps the error body in a list. I wrote `error_detail` to pull out the real message, "Please pass a valid API key". I also learned that Gemini answers a wrong key with 400, not 401 like OpenAI, so I catch both. While testing the memory window I found a bug: with a small window, the remembered part could start with an answer whose question had been cut off. Now I store each question and answer together. Next I would try summary memory and count tokens per request.
 
 ## Files
 

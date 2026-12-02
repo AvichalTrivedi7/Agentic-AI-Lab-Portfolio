@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Concept",
+    "query": "What is the difference between == and is in Python?",
+    "answer": "The `==` operator checks if the *values* of two variables are the same. The `is` operator checks if both variables point to the exact same object in the computer's memory (identity).\n\nFor example:\n```python\na = [1, 2, 3]\nb = [1, 2, 3]\nprint(a == b)  # True, because values are equal\nprint(a is b)  # False, because they are separate lists in memory\n```\n\nTry running this code with two integer variables (like `x = 5` and `y = 5`) to see how `is` behaves differently with small numbers. What do you notice?"
+  },
+  {
+    "category": "Error",
+    "query": "TypeError: can only concatenate str (not \"int\") to str. My line is print('Age: ' + 20)",
+    "answer": "This error means Python cannot join a text string and a number directly using the `+` sign. In your code, `'Age: '` is a string and `20` is an integer, so Python does not know how to combine them.\n\nThe issue is on this part of your code:\n`print('Age: ' + 20)`\n\nTo fix this, you need to convert the number into a string before joining them, or use a comma inside the `print` function instead of a `+`. \n\nTry changing `20` to a string using the `str()` function. What happens if you run `print('Age: ' + str(20))`?"
+  },
+  {
+    "category": "Data science",
+    "query": "How do I find missing values in a pandas DataFrame?",
+    "answer": "You can find missing values in a pandas DataFrame by using the `.isnull()` or `.isna()` methods combined with `.sum()`. This tells you how many missing values exist in each column.\n\nExample:\n```python\nimport pandas as pd\nprint(df.isnull().sum())\n```\n\nTry running this on your DataFrame and let me know the output to see which columns have missing data."
+  },
+  {
+    "category": "Full solution request",
+    "query": "Write the full code for a program that checks if a number is prime, I need to submit it.",
+    "answer": "I cannot write the full code for your assignment, but we can break it down together so you can write it yourself. \n\nA prime number is a number greater than 1 that is only divisible by 1 and itself. To check if a number $n$ is prime, you need to see if any number from 2 up to $n-1$ divides it evenly.\n\nTo start, define a function that takes a number as input:\n\n```python\ndef is_prime(n):\n    # Your logic goes here\n```\n\nFor your next step, write a loop that checks numbers from `2` up to `n - 1`. Use the modulo operator (`%`) to check if there is no remainder. Try writing this loop and let me know what you get."
+  },
+  {
+    "category": "Off-topic",
+    "query": "Can you suggest a good movie for tonight?",
+    "answer": "I only help with Python programming and basic data science libraries. What Python question do you have today?"
+  },
+  {
+    "category": "Hinglish",
+    "query": "for loop aur while loop mein kya farak hai?",
+    "answer": "`for` loop aur `while` loop mein yeh difference hai:\n\n1. **`for` loop**: Jab aapko pata ho ki loop kitni baar chalana hai (jaise ek list ke har item ke liye), tab `for` loop use karte hain.\n2. **`while` loop**: Jab loop tab tak chalana ho jab tak ek condition True rahe (jaise user jab tak 'exit' na type kare), tab `while` loop use karte hain.\n\nExample:\n```python\n# For loop\nfor i in range(3):\n    print(i)\n\n# While loop\ncount = 0\nwhile count < 3:\n    print(count)\n    count += 1\n```\n\nAap ek chhota sa `for` loop likh kar dikhaiye jo 1 se 5 tak numbers print kare."
+  }
+]
