@@ -99,13 +99,17 @@ The hardest part was not the functions but the loop around them. My first versio
 
 ## Screenshots
 
-Taken from a run of the notebook on Google Colab, so the wording of the model's answers can differ slightly from the saved outputs.
+Taken from a run of the notebook on Google Colab, so the wording of the model's answers can differ slightly from the saved outputs. One difference: in the Colab run, the missing information test asked for the subjects and marks straight away, without calling a function first.
 
 | File | Shows |
 |---|---|
-| [screenshots/01_sample_interaction.png](screenshots/01_sample_interaction.png) | the sample interaction with the tool calls (section 4) |
-| [screenshots/02_semantic_kernel_report.png](screenshots/02_semantic_kernel_report.png) | the Semantic Kernel final report (section 6) |
-| [screenshots/03_test_scenarios.png](screenshots/03_test_scenarios.png) | the five test scenarios (section 7) |
+| [screenshots/01_sample_interaction.png](screenshots/01_sample_interaction.png) | the system prompt and the start of the agent loop (section 4) |
+| [screenshots/01b_sample_interaction.png](screenshots/01b_sample_interaction.png) | the sample interaction with the tool calls and the answer (section 4) |
+| [screenshots/02_semantic_kernel_report.png](screenshots/02_semantic_kernel_report.png) | the Semantic Kernel plugin with the three native functions (section 6) |
+| [screenshots/02b_semantic_kernel_report.png](screenshots/02b_semantic_kernel_report.png) | the native functions run with `kernel.invoke()` (section 6) |
+| [screenshots/02c_semantic_kernel_report.png](screenshots/02c_semantic_kernel_report.png) | the final report with the semantic function's interpretation (section 6) |
+| [screenshots/03_test_scenarios.png](screenshots/03_test_scenarios.png) | the five test cases in code (section 7) |
+| [screenshots/03b_test_scenarios.png](screenshots/03b_test_scenarios.png) | the results of all five test scenarios (section 7) |
 
 ## Files
 
