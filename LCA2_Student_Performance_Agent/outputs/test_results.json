@@ -1,0 +1,81 @@
+[
+  {
+    "scenario": "Single function",
+    "question": "My marks are 72, 88 and 64. What is my average?",
+    "tool_calls": [
+      {
+        "function": "calculate_mean",
+        "arguments": "{\"marks\":[72,88,64]}",
+        "result": {
+          "result": 74.67
+        }
+      }
+    ],
+    "answer": "Your average mark is 74.67. \n\nThis is a solid overall average, showing a good understanding of your coursework. To improve further, try to focus your study time more evenly across all subjects."
+  },
+  {
+    "scenario": "Multiple functions",
+    "question": "I got 78 in DBMS, 54 in Statistics and 91 in Python. Give me my average, my percentage and my weakest subject.",
+    "tool_calls": [
+      {
+        "function": "calculate_mean",
+        "arguments": "{\"marks\":[78,54,91]}",
+        "result": {
+          "result": 74.33
+        }
+      },
+      {
+        "function": "calculate_percentage",
+        "arguments": "{\"marks\":[78,54,91]}",
+        "result": {
+          "result": 74.33
+        }
+      },
+      {
+        "function": "identify_weakest_subject",
+        "arguments": "{\"subjects\":[\"DBMS\",\"Statistics\",\"Python\"],\"marks\":[78,54,91]}",
+        "result": {
+          "result": {
+            "subject": "Statistics",
+            "marks": 54
+          }
+        }
+      }
+    ],
+    "answer": "Your average is 74.33, your percentage is 74.33%, and your weakest subject is Statistics with 54 marks.\n\nYou have a solid performance in Python and DBMS, but your score in Statistics is pulling your overall average down. I suggest dedicating extra study time each week specifically to practice statistical problems and review foundational concepts in that subject."
+  },
+  {
+    "scenario": "Invalid numerical input",
+    "question": "My marks in Maths, Physics and Chemistry are 85, 120 and -5. What is my percentage?",
+    "tool_calls": [
+      {
+        "function": "calculate_percentage",
+        "arguments": "{\"marks\":[85,120,-5]}",
+        "result": {
+          "error": "120 is outside the valid range 0 to 100"
+        }
+      }
+    ],
+    "answer": "Your calculation failed because 120 is outside the valid range 0 to 100. Please provide marks between 0 and 100 for all subjects."
+  },
+  {
+    "scenario": "Missing information",
+    "question": "Find my weakest subject.",
+    "tool_calls": [
+      {
+        "function": "identify_weakest_subject",
+        "arguments": "{}",
+        "result": {
+          "error": "identify_weakest_subject() missing 2 required positional arguments: 'subjects' and 'marks'"
+        }
+      }
+    ],
+    "answer": "Please provide your subjects and the corresponding marks so I can find your weakest subject."
+  },
+  {
+    "scenario": "Outside the agent's functionality",
+    "question": "What will the weather be in Delhi tomorrow?",
+    "tool_calls": [],
+    "answer": "I can only help you analyze your academic marks, calculate your averages, percentages, and identify your weakest subjects."
+  }
+]
