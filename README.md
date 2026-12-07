@@ -10,11 +10,13 @@ Each lab and activity has its own folder with the code or report, output screens
 | Lab 1 | [Lab1_Custom_Assistant](Lab1_Custom_Assistant/) | PyMentor, a custom Python tutor assistant with a persona, instructions and constraints, built in Google AI Studio, tested with eight prompts and refined over four versions |
 | Lab 2 | [Lab2_Chat_Completions_API](Lab2_Chat_Completions_API/) | The same assistant in Python with the Chat Completions API: secure key handling, single-turn and multi-turn chat, conversation memory and error handling |
 | LCA 1 | [LCA1_unit1](LCA1_unit1/) | A report (Word file), not code: the design of PyMentor Agent (architecture, reasoning, planning, memory, actions) and a comparison of zero-shot, role-based and structured prompts. The script that ran the three prompts and its saved outputs are in the folder too. |
+| Lab 3 | [Lab3_FastAPI_DataScience](Lab3_FastAPI_DataScience/) | A Student Marks Analysis API in FastAPI: GET and POST endpoints, three data science custom actions (descriptive statistics, missing values and outliers, analysing new marks), input validation, the generated OpenAPI specification and 14 tests |
+| Lab 4 | [Lab4_SemanticKernel_FunctionChains](Lab4_SemanticKernel_FunctionChains/) | A Semantic Kernel plugin with four native functions and a service wrapper that chains them: load a messy marks file, clean it, calculate results and write a report, with every intermediate output saved |
 | LCA 2 | [LCA2_Student_Performance_Agent](LCA2_Student_Performance_Agent/) | A Student Performance Agent: three native Python functions with JSON schemas, function calling (the model picks the function, my code runs it), Semantic Kernel with a plugin and a semantic function, and five test scenarios |
 
 ## Which API I use, and why not OpenAI directly
 
-All the code uses the **Google Gemini API on the free tier** (model `gemini-3.5-flash-lite`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code:
+The labs that call a language model use the **Google Gemini API on the free tier** (model `gemini-3.5-flash-lite`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code (Labs 3 and 4 use no language model and need no key):
 
 ```python
 client = OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
@@ -53,9 +55,11 @@ On Google Colab, add the key under the key icon (Secrets) with the name `GEMINI_
 
 ```text
 README.md                  this file
-requirements.txt           openai, python-dotenv, semantic-kernel
+requirements.txt           openai, python-dotenv, semantic-kernel, fastapi, uvicorn, pandas, pytest
 Lab1_Custom_Assistant/     Lab 1: persona, test prompts, results, evaluation, screenshots
 Lab2_Chat_Completions_API/ Lab 2: notebook, terminal chat, outputs, screenshots
+Lab3_FastAPI_DataScience/  Lab 3: FastAPI app, tests, openapi.json, data, screenshots, reflection
+Lab4_SemanticKernel_FunctionChains/  Lab 4: plugin, service wrapper, main workflow, data, outputs, reflection
 LCA1_unit1/                LCA 1: report (.docx), architecture diagram, prompt script and outputs
 LCA2_Student_Performance_Agent/  LCA 2: notebook, README with tests and answers, diagram, outputs
 ```
