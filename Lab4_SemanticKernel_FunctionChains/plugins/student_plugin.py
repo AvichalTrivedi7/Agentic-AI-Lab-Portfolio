@@ -47,7 +47,7 @@ class StudentDataPlugin:
         if path.suffix.lower() != ".csv":
             raise ValueError(f"{path.name} is not a CSV file")
         if not path.exists():
-            raise ValueError(f"file not found: {file_path}")
+            raise ValueError(f"file not found: {path.name}")
         try:
             df = pd.read_csv(path, dtype=str, keep_default_na=False)  # read everything as text; cleaning comes next
         except pd.errors.EmptyDataError:
@@ -92,6 +92,9 @@ class StudentDataPlugin:
     def calculate_results(self, data: Annotated[str, "JSON output of clean_data"]) -> str:
         payload = read_step_input(data)
         df = pd.DataFrame(payload["records"])
+        # Marks must be numbers with nothing missing, which is what clean_data guarantees.
+        if not all(pd.api.types.is_numeric_dtype(df[s]) for s in SUBJECTS):
+            raise ValueError("marks are still text; run clean_data first")
         if df[SUBJECTS].isna().any().any():
             raise ValueError("marks still have missing values; run clean_data first")
         df["average"] = df[SUBJECTS].mean(axis=1).round(2)

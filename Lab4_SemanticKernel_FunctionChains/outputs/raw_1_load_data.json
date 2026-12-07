@@ -1,0 +1,317 @@
+{
+  "records": [
+    {
+      "student_id": "S001",
+      "name": "Aarav",
+      "attendance": "93",
+      "python": "55",
+      "statistics": "74",
+      "machine_learning": "72",
+      "dbms": "65",
+      "mathematics": "76"
+    },
+    {
+      "student_id": "S002",
+      "name": "Aditi",
+      "attendance": "86",
+      "python": "49",
+      "statistics": "58",
+      "machine_learning": "49",
+      "dbms": "51",
+      "mathematics": "40"
+    },
+    {
+      "student_id": "S003",
+      "name": "Ananya",
+      "attendance": "98",
+      "python": "80",
+      "statistics": "86",
+      "machine_learning": "86",
+      "dbms": "78",
+      "mathematics": "66"
+    },
+    {
+      "student_id": "S004",
+      "name": "Arjun",
+      "attendance": "86",
+      "python": "77",
+      "statistics": "",
+      "machine_learning": "70",
+      "dbms": "59",
+      "mathematics": "57"
+    },
+    {
+      "student_id": "S005",
+      "name": "Diya",
+      "attendance": "89",
+      "python": "68",
+      "statistics": "59",
+      "machine_learning": "59",
+      "dbms": "62",
+      "mathematics": "46"
+    },
+    {
+      "student_id": "S006",
+      "name": "Ishaan",
+      "attendance": "79",
+      "python": "46",
+      "statistics": "81",
+      "machine_learning": "60",
+      "dbms": "58",
+      "mathematics": "59"
+    },
+    {
+      "student_id": "S007",
+      "name": "  Ishaan ",
+      "attendance": "83",
+      "python": "66",
+      "statistics": "70",
+      "machine_learning": "70",
+      "dbms": "67",
+      "mathematics": "69"
+    },
+    {
+      "student_id": "S008",
+      "name": "Kavya",
+      "attendance": "76",
+      "python": "73",
+      "statistics": "53",
+      "machine_learning": "75",
+      "dbms": "60",
+      "mathematics": "84"
+    },
+    {
+      "student_id": "S009",
+      "name": "Meera",
+      "attendance": "91",
+      "python": "52",
+      "statistics": "77",
+      "machine_learning": "49",
+      "dbms": "absent",
+      "mathematics": "73"
+    },
+    {
+      "student_id": "S010",
+      "name": "Mohit",
+      "attendance": "71",
+      "python": "79",
+      "statistics": "63",
+      "machine_learning": "56",
+      "dbms": "70",
+      "mathematics": "59"
+    },
+    {
+      "student_id": "S011",
+      "name": "Neha",
+      "attendance": "89",
+      "python": "68",
+      "statistics": "66",
+      "machine_learning": "53",
+      "dbms": "63",
+      "mathematics": "68"
+    },
+    {
+      "student_id": "S012",
+      "name": "Nikhil",
+      "attendance": "80",
+      "python": "105",
+      "statistics": "80",
+      "machine_learning": "51",
+      "dbms": "72",
+      "mathematics": "67"
+    },
+    {
+      "student_id": "S013",
+      "name": "Pooja",
+      "attendance": "93",
+      "python": "81",
+      "statistics": "73",
+      "machine_learning": "80",
+      "dbms": "89",
+      "mathematics": "83"
+    },
+    {
+      "student_id": "S014",
+      "name": "Pranav",
+      "attendance": "89",
+      "python": "44",
+      "statistics": "27",
+      "machine_learning": "43",
+      "dbms": "48",
+      "mathematics": "39"
+    },
+    {
+      "student_id": "S015",
+      "name": "Riya",
+      "attendance": "98",
+      "python": "74",
+      "statistics": "52",
+      "machine_learning": "63",
+      "dbms": "62",
+      "mathematics": "70"
+    },
+    {
+      "student_id": "S016",
+      "name": "Rohan",
+      "attendance": "89",
+      "python": "72",
+      "statistics": "64",
+      "machine_learning": "72",
+      "dbms": "58",
+      "mathematics": "67"
+    },
+    {
+      "student_id": "S017",
+      "name": "Saanvi",
+      "attendance": "68",
+      "python": "73",
+      "statistics": "75",
+      "machine_learning": "80",
+      "dbms": "80",
+      "mathematics": "80"
+    },
+    {
+      "student_id": "S018",
+      "name": "Sahil",
+      "attendance": "81",
+      "python": "66",
+      "statistics": "68",
+      "machine_learning": "74",
+      "dbms": "61",
+      "mathematics": "54"
+    },
+    {
+      "student_id": "S019",
+      "name": "Sanya",
+      "attendance": "71",
+      "python": "40",
+      "statistics": "49",
+      "machine_learning": "46",
+      "dbms": "56",
+      "mathematics": "47"
+    },
+    {
+      "student_id": "S020",
+      "name": "Shreya",
+      "attendance": "77",
+      "python": "71",
+      "statistics": "61",
+      "machine_learning": "83",
+      "dbms": "75",
+      "mathematics": "-4"
+    },
+    {
+      "student_id": "S021",
+      "name": "Siddharth",
+      "attendance": "96",
+      "python": "88",
+      "statistics": "70",
+      "machine_learning": "89",
+      "dbms": "88",
+      "mathematics": "91"
+    },
+    {
+      "student_id": "S022",
+      "name": "Simran",
+      "attendance": "88",
+      "python": "53",
+      "statistics": "50",
+      "machine_learning": "43",
+      "dbms": "52",
+      "mathematics": "61"
+    },
+    {
+      "student_id": "S023",
+      "name": "Tanvi",
+      "attendance": "76",
+      "python": "86",
+      "statistics": "75",
+      "machine_learning": "",
+      "dbms": "94",
+      "mathematics": "79"
+    },
+    {
+      "student_id": "S024",
+      "name": "Tarun",
+      "attendance": "73",
+      "python": "56",
+      "statistics": "68",
+      "machine_learning": "52",
+      "dbms": "81",
+      "mathematics": "69"
+    },
+    {
+      "student_id": "S025",
+      "name": "Vanya",
+      "attendance": "82",
+      "python": "66",
+      "statistics": "73",
+      "machine_learning": "60",
+      "dbms": "68",
+      "mathematics": "67"
+    },
+    {
+      "student_id": "S026",
+      "name": "Varun",
+      "attendance": "71",
+      "python": "67",
+      "statistics": "56",
+      "machine_learning": "53",
+      "dbms": "57",
+      "mathematics": "54"
+    },
+    {
+      "student_id": "S027",
+      "name": "Vihaan",
+      "attendance": "76",
+      "python": "58",
+      "statistics": "70",
+      "machine_learning": "70",
+      "dbms": "73",
+      "mathematics": "58"
+    },
+    {
+      "student_id": "S028",
+      "name": "Yash",
+      "attendance": "85",
+      "python": "77",
+      "statistics": "85",
+      "machine_learning": "97",
+      "dbms": "77",
+      "mathematics": "87"
+    },
+    {
+      "student_id": "S029",
+      "name": "Zoya",
+      "attendance": "92",
+      "python": "77",
+      "statistics": "79",
+      "machine_learning": "64",
+      "dbms": "78",
+      "mathematics": "68"
+    },
+    {
+      "student_id": "S030",
+      "name": "Aman",
+      "attendance": "87",
+      "python": "96",
+      "statistics": "83",
+      "machine_learning": "92",
+      "dbms": "89",
+      "mathematics": "94"
+    },
+    {
+      "student_id": "S015",
+      "name": "Riya",
+      "attendance": "98",
+      "python": "74",
+      "statistics": "52",
+      "machine_learning": "63",
+      "dbms": "62",
+      "mathematics": "70"
+    }
+  ],
+  "log": [
+    "load_data: read 31 rows and 8 columns from students_raw.csv"
+  ]
+}

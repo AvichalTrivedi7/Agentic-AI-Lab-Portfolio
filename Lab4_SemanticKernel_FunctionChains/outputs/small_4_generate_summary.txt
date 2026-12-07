@@ -1,0 +1,35 @@
+STUDENT PERFORMANCE REPORT
+==================================================
+Students: 8    Class average: 68.2
+
+Students per category:
+  Excellent      2
+  Good           3
+  Average        2
+  Needs support  1
+
+Subject averages (weakest first):
+  mathematics       62.12
+  dbms              66.5
+  python            69.0
+  statistics        69.75
+  machine_learning  73.62
+
+Top 3 students:
+  S101 Aarav     83.8
+  S106 Ishaan    82.2
+  S104 Arjun     71.8
+
+Need support (average below 50):
+  S107 Kabir     43.8, weakest: statistics
+
+Attendance below 75%:
+  S101 Aarav     64%
+  S102 Aditi     69%
+  S106 Ishaan    68%
+  S107 Kabir     55%
+
+Data processing log:
+  - load_data: read 8 rows and 8 columns from students_small.csv
+  - clean_data: 8 clean rows
+  - calculate_results: averages and categories for 8 students
