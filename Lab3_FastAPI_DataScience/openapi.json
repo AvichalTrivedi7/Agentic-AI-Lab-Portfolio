@@ -1,0 +1,345 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Student Marks Analysis API",
+    "description": "Look up student marks, get descriptive statistics, find missing values and outliers, and analyse a new student's marks against the class.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Home",
+        "description": "Welcome message and a list of what the API can do.",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "List Students",
+        "description": "List students, optionally only those with attendance at or above `min_attendance`.",
+        "operationId": "list_students_students_get",
+        "parameters": [
+          {
+            "name": "min_attendance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "description": "only students with at least this attendance %",
+              "default": 0,
+              "title": "Min Attendance"
+            },
+            "description": "only students with at least this attendance %"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "maximum number of rows",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "maximum number of rows"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/{student_id}": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Get Student",
+        "description": "One student's marks with their average and grade. Unknown ids return 404.",
+        "operationId": "get_student_students__student_id__get",
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Student Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Subject Statistics",
+        "description": "Custom action 1: descriptive statistics (count, mean, median, std, quartiles, pass rate).\n\nLeave `subject` empty to get every subject.",
+        "operationId": "subject_statistics_stats_get",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Subject"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subject"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data-quality": {
+      "get": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Data Quality",
+        "description": "Custom action 2: find missing values and outliers.\n\nA mark is an outlier if it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR (the box plot rule).",
+        "operationId": "data_quality_data_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyse": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Analyse Marks",
+        "description": "Custom action 3: analyse a new student's marks.\n\nReturns the average, grade, strongest and weakest subject, failed subjects, and how far each\nmark is from the class average for that subject.",
+        "operationId": "analyse_marks_analyse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarksInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MarksInput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Name",
+            "examples": [
+              "Riya"
+            ]
+          },
+          "marks": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0
+            },
+            "type": "object",
+            "title": "Marks",
+            "examples": [
+              {
+                "dbms": 70,
+                "machine_learning": 78,
+                "python": 85,
+                "statistics": 62
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "marks"
+        ],
+        "title": "MarksInput",
+        "description": "Request body for POST /analyse."
+      },
+      "Subject": {
+        "type": "string",
+        "enum": [
+          "python",
+          "statistics",
+          "machine_learning",
+          "dbms",
+          "mathematics"
+        ],
+        "title": "Subject",
+        "description": "The subjects in the dataset. Swagger UI shows these as a drop-down list."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
