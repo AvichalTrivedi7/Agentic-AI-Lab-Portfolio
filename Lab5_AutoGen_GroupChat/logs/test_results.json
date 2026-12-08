@@ -1,0 +1,106 @@
+[
+  {
+    "test": "Test 1: simple task",
+    "requests": [
+      "What is the difference between a list and a tuple in Python?"
+    ],
+    "messages": 6,
+    "speakers": [
+      "user",
+      "Tutor",
+      "QuizGenerator",
+      "Evaluator",
+      "QuizGenerator",
+      "Evaluator"
+    ],
+    "stop_reason": "Text 'VERDICT: APPROVED' mentioned",
+    "tokens": 4341
+  },
+  {
+    "test": "Test 2: complex task",
+    "requests": [
+      "Teach me list comprehensions. Compare one with a normal for loop, show one example that has an if condition, and give me a quiz of 4 questions where one question is a fix-the-bug question."
+    ],
+    "messages": 4,
+    "speakers": [
+      "user",
+      "Tutor",
+      "QuizGenerator",
+      "Evaluator"
+    ],
+    "stop_reason": "Text 'VERDICT: APPROVED' mentioned",
+    "tokens": 2459
+  },
+  {
+    "test": "Test 3: feedback and refinement",
+    "requests": [
+      "Explain Python dictionaries with a quiz.",
+      "The quiz is too easy. Change it so that one question loops over a dictionary with .items(), and one question asks what happens when you read a key that does not exist."
+    ],
+    "messages": 10,
+    "speakers": [
+      "user",
+      "Tutor",
+      "QuizGenerator",
+      "Evaluator",
+      "user",
+      "QuizGenerator",
+      "Evaluator",
+      "Tutor",
+      "QuizGenerator",
+      "Evaluator"
+    ],
+    "stop_reason": "Text 'VERDICT: APPROVED' mentioned",
+    "tokens": 8678
+  },
+  {
+    "test": "Test 4a: empty input",
+    "requests": [
+      "   "
+    ],
+    "messages": 0,
+    "speakers": [],
+    "stop_reason": "input rejected or error",
+    "tokens": 0
+  },
+  {
+    "test": "Test 4b: incomplete input",
+    "requests": [
+      "Teach me."
+    ],
+    "messages": 2,
+    "speakers": [
+      "user",
+      "Tutor"
+    ],
+    "stop_reason": "Text 'NEED_INFO' mentioned",
+    "tokens": 265
+  },
+  {
+    "test": "Test 4c: not about Python",
+    "requests": [
+      "Plan a three-day trip to Goa for me."
+    ],
+    "messages": 2,
+    "speakers": [
+      "user",
+      "Tutor"
+    ],
+    "stop_reason": "Text 'NEED_INFO' mentioned",
+    "tokens": 279
+  },
+  {
+    "test": "Test 5: termination at the message limit",
+    "requests": [
+      "Explain Python for loops with range()."
+    ],
+    "messages": 3,
+    "speakers": [
+      "user",
+      "Tutor",
+      "QuizGenerator"
+    ],
+    "stop_reason": "Maximum number of messages 3 reached, current message count: 3",
+    "tokens": 882
+  }
+]
