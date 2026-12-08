@@ -13,10 +13,12 @@ Each lab and activity has its own folder with the code or report, output screens
 | Lab 3 | [Lab3_FastAPI_DataScience](Lab3_FastAPI_DataScience/) | A Student Marks Analysis API in FastAPI: GET and POST endpoints, three data science custom actions (descriptive statistics, missing values and outliers, analysing new marks), input validation, the generated OpenAPI specification and 14 tests |
 | Lab 4 | [Lab4_SemanticKernel_FunctionChains](Lab4_SemanticKernel_FunctionChains/) | A Semantic Kernel plugin with four native functions and a service wrapper that chains them: load a messy marks file, clean it, calculate results and write a report, with every intermediate output saved |
 | LCA 2 | [LCA2_Student_Performance_Agent](LCA2_Student_Performance_Agent/) | A Student Performance Agent: three native Python functions with JSON schemas, function calling (the model picks the function, my code runs it), Semantic Kernel with a plugin and a semantic function, and five test scenarios |
+| Lab 5 | [Lab5_AutoGen_GroupChat](Lab5_AutoGen_GroupChat/) | An Academic Learning Assistant in AutoGen: a Tutor, a QuizGenerator and an Evaluator in a group chat with termination conditions, a message limit, a consolidated final response and seven logged test runs |
+| LCA 3 | [LCA3_MultiAgent_Sales_Design](LCA3_MultiAgent_Sales_Design/) | A design (not run) of a six-agent AutoGen team that turns a sales CSV into a report: each agent's type, model, responsibility, input and output, the team type, a config file and a diagram |
 
 ## Which API I use, and why not OpenAI directly
 
-The labs that call a language model use the **Google Gemini API on the free tier** (model `gemini-3.5-flash-lite`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code (Labs 3 and 4 use no language model and need no key):
+The labs that call a language model use the **Google Gemini API on the free tier** (model `gemini-3.5-flash-lite`), called through the official **`openai` Python library**. Gemini offers an OpenAI-compatible endpoint, so the code is ordinary OpenAI Chat Completions code (Labs 3 and 4 use no language model and need no key; Lab 5 reaches the same endpoint through AutoGen's OpenAI model client):
 
 ```python
 client = OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
@@ -55,13 +57,15 @@ On Google Colab, add the key under the key icon (Secrets) with the name `GEMINI_
 
 ```text
 README.md                  this file
-requirements.txt           openai, python-dotenv, semantic-kernel, fastapi, uvicorn, pandas, pytest
+requirements.txt           openai, python-dotenv, semantic-kernel, fastapi, uvicorn, pandas, pytest, autogen
 Lab1_Custom_Assistant/     Lab 1: persona, test prompts, results, evaluation, screenshots
 Lab2_Chat_Completions_API/ Lab 2: notebook, terminal chat, outputs, screenshots
 Lab3_FastAPI_DataScience/  Lab 3: FastAPI app, tests, openapi.json, data, screenshots, reflection
 Lab4_SemanticKernel_FunctionChains/  Lab 4: plugin, service wrapper, main workflow, data, outputs, reflection
 LCA1_unit1/                LCA 1: report (.docx), architecture diagram, prompt script and outputs
 LCA2_Student_Performance_Agent/  LCA 2: notebook, README with tests and answers, diagram, outputs
+Lab5_AutoGen_GroupChat/    Lab 5: notebook, personas, diagram, chat logs, screenshots, reflection
+LCA3_MultiAgent_Sales_Design/  LCA 3: design README, config.yaml, diagram
 ```
 
 ## AI use
