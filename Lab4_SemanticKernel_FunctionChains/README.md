@@ -125,7 +125,7 @@ The intermediate outputs of every step are in [outputs/](outputs/): `raw_*` for 
 | each function run on its own (`single`) | works. `load_data` gives text values and `clean_data` turns them into numbers |
 | full chain on the messy file | all 4 steps ran; 1 duplicate removed, 2 impossible marks, 1 text value and 2 empty cells handled |
 | same chain on a different file | works with no changes (8 students, nothing to clean) |
-| manual calls versus the chain | the same report from both (`True`); 13.7 ms by hand, 16.3 ms through the kernel |
+| manual calls versus the chain | the same report from both (`True`). Times change from run to run: 13.7 ms by hand and 16.3 ms through the kernel in the saved run log, 22.6 ms and 18.8 ms in the screenshot run |
 | file does not exist / not a CSV / wrong columns / header only | stopped at `load_data` with a clear message |
 | steps in the wrong order (`load_data` then `calculate_results`) | stopped: "marks are still text; run clean_data first" |
 | `generate_summary` before `calculate_results` | stopped: "input has no 'class_summary'" |
@@ -138,11 +138,18 @@ The intermediate outputs of every step are in [outputs/](outputs/): `raw_*` for 
 - **Cleaning makes decisions for you.** I fill a missing or impossible mark with the subject median, so S020's -4 in mathematics became 67, which raises their average. The 105 was probably a typo for 100, but the code cannot know that. This is why every change is written to the log and shown in the report.
 - **Semantic Kernel wraps errors.** An error raised inside my function comes out as a Semantic Kernel exception, and the kernel also prints its own "Function failed" message. I take the original message from the exception's cause and turn off the kernel's console logging, so each failure is reported once and clearly.
 - **The kernel does not know the chain order.** `list_functions()` returns the functions in alphabetical order. The order of the chain lives only in my wrapper's list of steps.
-- **The kernel adds very little overhead** (about 3 ms here). What it gives in return is one place where functions are registered with names and descriptions. A later step, such as an LLM planner or the Lab 3 API, can find and call them there.
+- **The kernel adds no time that matters.** In one run it was 3 ms slower than calling the functions by hand, and in another it was 4 ms faster, so the difference is just noise. What it gives in return is one place where functions are registered with names and descriptions. A later step, such as an LLM planner or the Lab 3 API, can find and call them there.
 
 ## Screenshots
 
-See [screenshots/](screenshots/) (terminal runs of `python main.py single`, `chain`, `compare` and `errors`). The full console output of a complete run is in [outputs/run_log.txt](outputs/run_log.txt).
+Terminal runs of `main.py`, one part at a time. The full console output of a complete run is in [outputs/run_log.txt](outputs/run_log.txt).
+
+| File | Shows |
+|---|---|
+| [screenshots/01_single.png](screenshots/01_single.png) | `python main.py single`: the registered functions, and each function run on its own |
+| [screenshots/02_chain.png](screenshots/02_chain.png) | `python main.py chain`: the four chain steps on the messy file and the full report with the processing log |
+| [screenshots/02b_chain_report.png](screenshots/02b_chain_report.png) | the same chain on the second file (`students_small.csv`) |
+| [screenshots/03_compare_errors.png](screenshots/03_compare_errors.png) | `python main.py compare errors`: manual calls versus the chain, and all eight error tests |
 
 My reflection is in [reflection.md](reflection.md).
 
