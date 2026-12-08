@@ -1,0 +1,77 @@
+# LCA 3: configuration of the Sales Insight Team (design, AutoGen AgentChat 0.7)
+# The API key is never stored here. It is read from the GEMINI_API_KEY environment variable.
+
+model_client:
+  provider: OpenAIChatCompletionClient        # autogen_ext.models.openai
+  model: gemini-3.5-flash-lite                 # Gemini free tier
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  api_key_env: GEMINI_API_KEY
+  max_retries: 3
+  model_info: {vision: false, function_calling: true, json_output: true, structured_output: true, family: unknown}
+
+data:
+  input_file: data/sales.csv
+  columns: [order_id, order_date, region, product, category, units, unit_price, discount]
+  output_report: outputs/sales_report.md
+  chart_folder: outputs/charts/
+
+agents:
+  - name: user_proxy
+    type: UserProxyAgent
+    model: none (a human types the input)
+    responsibility: gives the file and the business question, reads the final report, replies APPROVE or gives feedback
+    input: the reviewed report
+    output: the task at the start, then APPROVE or feedback
+
+  - name: planner
+    type: AssistantAgent
+    model: gemini-3.5-flash-lite
+    temperature: 0.3
+    responsibility: turns the question into a numbered plan and says which agent does each step
+    input: the user's task
+    output: a short numbered plan
+
+  - name: data_analyst
+    type: AssistantAgent with tools
+    model: gemini-3.5-flash-lite
+    temperature: 0.0
+    tools: [load_sales, clean_sales, kpi_summary, group_sales, monthly_trend, make_chart]
+    reflect_on_tool_use: true
+    responsibility: calls the Python tools to clean the data and compute every number; never makes up a number
+    input: the plan and the file path
+    output: data quality notes, a KPI table, top products and regions, the monthly trend, chart file names
+
+  - name: strategist
+    type: AssistantAgent
+    model: gemini-3.5-flash-lite
+    temperature: 0.7
+    responsibility: explains what the numbers mean for the business and gives 3 recommendations, each tied to a number
+    input: the analyst's results
+    output: insights and recommendations
+
+  - name: report_writer
+    type: AssistantAgent
+    model: gemini-3.5-flash-lite
+    temperature: 0.3
+    responsibility: writes the final Markdown report in a fixed structure
+    input: the analyst's results and the strategist's insights
+    output: outputs/sales_report.md
+
+  - name: reviewer
+    type: AssistantAgent
+    model: gemini-3.5-flash-lite
+    temperature: 0.0
+    responsibility: checks every number in the report against the analyst's tool output and that each section is present
+    input: the report and the analyst's results
+    output: "APPROVED, or REVISE: NUMBERS (goes to data_analyst) or REVISE: WORDING (goes to report_writer)"
+
+team:
+  type: SelectorGroupChat
+  participants: [user_proxy, planner, data_analyst, strategist, report_writer, reviewer]
+  selector: the same model client picks the next speaker from the agent descriptions
+  allow_repeated_speaker: true          # the analyst may call several tools in a row
+  max_review_rounds: 2                  # told to the reviewer in its system message
+  termination:
+    - TextMentionTermination: {text: APPROVE, sources: [user_proxy]}
+    - MaxMessageTermination: 30
+    - TimeoutTermination: 600           # seconds
