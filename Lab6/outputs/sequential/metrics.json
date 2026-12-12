@@ -1,0 +1,13 @@
+{
+  "mode": "sequential",
+  "seconds": 10.0,
+  "usage_metrics": {
+    "total_tokens": 10974,
+    "prompt_tokens": 3609,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 7365,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 9
+  }
+}

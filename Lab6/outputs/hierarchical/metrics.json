@@ -1,0 +1,13 @@
+{
+  "mode": "hierarchical",
+  "seconds": 19.6,
+  "usage_metrics": {
+    "total_tokens": 60620,
+    "prompt_tokens": 37420,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 23200,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 36
+  }
+}

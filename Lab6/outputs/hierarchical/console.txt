@@ -1,0 +1,816 @@
+Lab 6 hierarchical run by AVICHAL TRIVEDI on 2026-12-12 08:51:44, model gemini/gemini-3.5-flash-lite
+┌─────────────────────────────────────────────────────── 🚀 Crew Execution Started ───────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Crew Execution Started                                                                                                                 │
+│  Name: crew                                                                                                                             │
+│  ID: 832bedf5-3f5b-455f-bb8b-36ca20bf9e21                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────── 📋 Task Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Started                                                                                                                           │
+│  Name: Read this job description and extract the 5 most important skills for the job.                                                   │
+│                                                                                                                                         │
+│  Job description:                                                                                                                       │
+│  Data Analyst (Fresher), Bengaluru.                                                                                                     │
+│  We are looking for a Data Analyst to join our business insights team.                                                                  │
+│  Responsibilities: write SQL queries to pull and join data from our sales database; clean and analyse data                              │
+│  in Python (pandas); build dashboards in Power BI or Tableau; run basic statistical analysis (averages,                                 │
+│  trends, A/B test results); present findings to managers in clear reports.                                                              │
+│  Requirements: strong SQL (joins, group by, window functions), Python with pandas, Excel (pivot tables,                                 │
+│  VLOOKUP/XLOOKUP), one BI tool (Power BI or Tableau), basic statistics, good communication.                                             │
+│  ID: 53c01520-80d4-4e82-b2bf-1be982507f02                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Task: Read this job description and extract the 5 most important skills for the job.                                                   │
+│                                                                                                                                         │
+│  Job description:                                                                                                                       │
+│  Data Analyst (Fresher), Bengaluru.                                                                                                     │
+│  We are looking for a Data Analyst to join our business insights team.                                                                  │
+│  Responsibilities: write SQL queries to pull and join data from our sales database; clean and analyse data                              │
+│  in Python (pandas); build dashboards in Power BI or Tableau; run basic statistical analysis (averages,                                 │
+│  trends, A/B test results); present findings to managers in clear reports.                                                              │
+│  Requirements: strong SQL (joins, group by, window functions), Python with pandas, Excel (pivot tables,                                 │
+│  VLOOKUP/XLOOKUP), one BI tool (Power BI or Tableau), basic statistics, good communication.                                             │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+┌──────────────────────────────────────────────────── 🔧 Tool Execution Started (#1) ─────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Args: {'task': 'Extract the 5 most important skills for the job from the job description. The output must be a numbered list of        │
+│  exactly 5 skills, most important first, each with one line saying why the empl...                                                      │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+│
+│  Agent: Job Market Analyst                                                                                                              │
+│                                                                                                                                         │
+│  Task: Extract the 5 most important skills for the job from the job description. The output must be a numbered list of exactly 5        │
+│  skills, most important first, each with one line saying why the employer needs it.                                                     │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Job Market Analyst                                                                                                              │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  1. **SQL**: The employer needs this to extract, join, and aggregate data directly from the company's sales database for daily          │
+│  reporting and analysis.                                                                                                                │
+│  2. **Python (with pandas)**: The employer needs this to clean messy datasets and perform deeper programmatic data manipulation than    │
+│  what is possible in spreadsheets.                                                                                                      │
+│  3. **Power BI or Tableau (Data Visualization)**: The employer needs this to build interactive dashboards that translate raw data into  │
+│  visual insights for managers.                                                                                                          │
+│  4. **Excel (Advanced)**: The employer needs this for quick ad-hoc data checks, utilizing functions like VLOOKUP/XLOOKUP and pivot      │
+│  tables.                                                                                                                                │
+│  5. **Basic Statistics & Communication**: The employer needs this combination to analyze A/B test results and clearly present           │
+│  actionable business findings to non-technical stakeholders.                                                                            │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────── ✅ Tool Execution Completed (#1) ────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool Completed                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Output: 1. **SQL**: The employer needs this to extract, join, and aggregate data directly from the company's sales database for daily  │
+│  reporting and analysis.                                                                                                                │
+│  2. **Python (with pandas)**: The employer needs this to clean messy datasets and perform deeper programmatic data manipulation than    │
+│  what is possible in spreadsheets.                                                                                                      │
+│  3. **Power BI or Tableau (Data Visualization)**: The employer needs this to build interactive dashboards that translate raw data into  │
+│  visual insights for managers.                                                                                                          │
+│  4. **Excel (Advanced)**: The employer needs this for quick ad-hoc data checks, utilizing functions like VLOOKUP/XLOOKUP and pivot      │
+│  tables.                                                                                                                                │
+│  5. **Basic Statistics & Communication**: The employer needs this combination to analyze A/B test results and clearly present           │
+│  actionable business findings to non-technical stakeholders.                                                                            │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  1. **SQL**: The employer needs this to extract, join, and aggregate data directly from the company's sales database for daily          │
+│  reporting and analysis.                                                                                                                │
+│  2. **Python (with pandas)**: The employer needs this to clean messy datasets and perform deeper programmatic data manipulation than    │
+│  what is possible in spreadsheets.                                                                                                      │
+│  3. **Power BI or Tableau (Data Visualization)**: The employer needs this to build interactive dashboards that translate raw data into  │
+│  visual insights for managers.                                                                                                          │
+│  4. **Excel (Advanced)**: The employer needs this for quick ad-hoc data checks, utilizing functions like VLOOKUP/XLOOKUP and pivot      │
+│  tables.                                                                                                                                │
+│  5. **Basic Statistics & Communication**: The employer needs this combination to analyze A/B test results and clearly present           │
+│  actionable business findings to non-technical stakeholders.                                                                            │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[08:51:48] TASK DONE by 'Placement Officer': Read this job description and extract the 5 most important skills for 
+┌────────────────────────────────────────────────────────── 📋 Task Completion ───────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Completed                                                                                                                         │
+│  Name: Read this job description and extract the 5 most important skills for the job.                                                   │
+│                                                                                                                                         │
+│  Job description:                                                                                                                       │
+│  Data Analyst (Fresher), Bengaluru.                                                                                                     │
+│  We are looking for a Data Analyst to join our business insights team.                                                                  │
+│  Responsibilities: write SQL queries to pull and join data from our sales database; clean and analyse data                              │
+│  in Python (pandas); build dashboards in Power BI or Tableau; run basic statistical analysis (averages,                                 │
+│  trends, A/B test results); present findings to managers in clear reports.                                                              │
+│  Requirements: strong SQL (joins, group by, window functions), Python with pandas, Excel (pivot tables,                                 │
+│  VLOOKUP/XLOOKUP), one BI tool (Power BI or Tableau), basic statistics, good communication.                                             │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────── 📋 Task Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Started                                                                                                                           │
+│  Name: Compare the 5 required skills (given to you as context) with this student's profile. List the gaps, highest priority first.      │
+│                                                                                                                                         │
+│  Student profile:                                                                                                                       │
+│  Riya, final-year B.Sc. student. Wants a Data Analyst job.                                                                              │
+│  Knows: Python basics (variables, loops, functions, lists), SQL basics (SELECT, WHERE, ORDER BY),                                       │
+│  Excel (formulas, sorting, simple charts). Has not used pandas, Power BI or Tableau.                                                    │
+│  Can study about 3 hours a day.                                                                                                         │
+│  ID: bf7961ad-d23b-46ab-a56f-4fd970f15fc5                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+│                                                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Task: Compare the 5 required skills (given to you as context) with this student's profile. List the gaps, highest priority first.      │
+│                                                                                                                                         │
+│  Student profile:                                                                                                                       │
+│  Riya, final-year B.Sc. student. Wants a Data Analyst job.                                                                              │
+│  Knows: Python basics (variables, loops, functions, lists), SQL basics (SELECT, WHERE, ORDER BY),                                       │
+│  Excel (formulas, sorting, simple charts). Has not used pandas, Power BI or Tableau.                                                    │
+│  Can study about 3 hours a day.                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────── 🔧 Tool Execution Started (#2) ─────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Args: {'coworker': 'Skill Gap Advisor', 'task': "Compare the 5 required skills with Riya's profile and list the gaps in a table        │
+│  ordered by highest priority first, followed by one line on the biggest risk.",...                                                      │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+│  Agent: Skill Gap Advisor                                                                                                               │
+│                                                                                                                                         │
+│  Task: Compare the 5 required skills with Riya's profile and list the gaps in a table ordered by highest priority first, followed by    │
+│  one line on the biggest risk.                                                                                                          │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Skill Gap Advisor                                                                                                               │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  Here is the skill gap analysis for Riya, ordered by priority based on what the job market actually demands for a Data Analyst role:    │
+│                                                                                                                                         │
+│  | Skill | What the student knows now | Gap | Priority |                                                                                │
+│  | :--- | :--- | :--- | :--- |                                                                                                          │
+│  | **1. SQL** | Basic queries (`SELECT`, `WHERE`, `ORDER BY`) | Cannot perform multi-table JOINs, subqueries, or aggregations (`GROUP   │
+│  BY`) needed for daily reporting. | **High** |                                                                                          │
+│  | **2. Python (with pandas)** | Python basics (variables, loops, functions, lists); zero pandas experience | Missing data              │
+│  manipulation libraries (`pandas`), data cleaning workflows, and handling dataframes. | **High** |                                      │
+│  | **3. Power BI or Tableau** | None | Complete lack of data visualization tools and experience building interactive dashboards for     │
+│  managers. | **Medium** |                                                                                                               │
+│  | **4. Excel (Advanced)** | Basic formulas, sorting, and simple charts | Lacks advanced lookup functions (`VLOOKUP`/`XLOOKUP`), Pivot  │
+│  Tables, and advanced data modeling. | **Medium** |                                                                                     │
+│  | **5. Basic Statistics & Communication** | None formally stated | Needs to learn fundamental A/B testing concepts and how to          │
+│  translate technical findings for non-technical stakeholders. | **Low** |                                                               │
+│                                                                                                                                         │
+│  **Biggest Risk:** Riya's current SQL and Python skills are too elementary for real-world data extraction and cleaning, meaning she     │
+│  will likely fail technical screening rounds before her visualization or communication skills even get evaluated.                       │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────── ✅ Tool Execution Completed (#2) ────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool Completed                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Output: Here is the skill gap analysis for Riya, ordered by priority based on what the job market actually demands for a Data Analyst  │
+│  role:                                                                                                                                  │
+│                                                                                                                                         │
+│  | Skill | What the student knows now | Gap | Priority |                                                                                │
+│  | :--- | :--- | :--- | :--- |                                                                                                          │
+│  | **1. SQL** | Basic queries (`SELECT`, `WHERE`, `ORDER BY`) | Cannot perform multi-table JOINs, subqueries, or aggregations (`GROUP   │
+│  BY`) needed for daily reporting. | **High** |                                                                                          │
+│  | **2. Python (with pandas)** | Python basics (variables, loops, functions, lists); zero pandas experience | Missing data              │
+│  manipulation libraries (`pandas`), data cleaning workflows, and handling dataframes. | **High** |                                      │
+│  | **3. Power BI or Tableau** | None | Complete lack of data visualization tools and experience building interactive dashboards for     │
+│  managers. | **Medium** |                                                                                                               │
+│  | **4. Excel (Advanced)** | Basic formulas, sorting, and simple charts | Lacks advanced lookup functions (`VLOOKUP`/`XLOOKUP`), Pivot  │
+│  Tables, and advanced data modeling. | **Medium** |                                                                                     │
+│  | **5. Basic Statistics & Communication** | None formally stated | Needs to learn fundamental A/B testing concepts and how to          │
+│  translate technical findings for non-technical stakeholders. | **Low** |                                                               │
+│                                                                                                                                         │
+│  **Biggest Risk:** Riya's current SQL and Python skills are too elementary for real-world data extraction and cleaning, meaning she     │
+│  will likely fail technical screening rounds before her visualization or communication skills even get evaluated.                       │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  | Skill | What the student knows now | Gap | Priority |                                                                                │
+│  | :--- | :--- | :--- | :--- |                                                                                                          │
+│  | **1. SQL** | Basic queries (`SELECT`, `WHERE`, `ORDER BY`) | Cannot perform multi-table JOINs, subqueries, or aggregations (`GROUP   │
+│  BY`) needed for daily reporting. | **High** |                                                                                          │
+│  | **2. Python (with pandas)** | Python basics (variables, loops, functions, lists); zero pandas experience | Missing data              │
+│  manipulation libraries (`pandas`), data cleaning workflows, and handling dataframes. | **High** |                                      │
+│  | **3. Power BI or Tableau** | None | Complete lack of data visualization tools and experience building interactive dashboards for     │
+│  managers. | **Medium** |                                                                                                               │
+│  | **4. Excel (Advanced)** | Basic formulas, sorting, and simple charts | Lacks advanced lookup functions (`VLOOKUP`/`XLOOKUP`), Pivot  │
+│  Tables, and advanced data modeling. | **Medium** |                                                                                     │
+│  | **5. Basic Statistics & Communication** | None formally stated | Needs to learn fundamental A/B testing concepts and how to          │
+│  translate technical findings for non-technical stakeholders. | **Low** |                                                               │
+│                                                                                                                                         │
+│  **Biggest Risk:** Riya's current SQL and Python skills are too elementary for real-world data extraction and cleaning, meaning she     │
+│  will likely fail technical screening rounds before her visualization or communication skills even get evaluated.                       │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[08:51:52] TASK DONE by 'Placement Officer': Compare the 5 required skills (given to you as context) with this stud
+┌────────────────────────────────────────────────────────── 📋 Task Completion ───────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Completed                                                                                                                         │
+│  Name: Compare the 5 required skills (given to you as context) with this student's profile. List the gaps, highest priority first.      │
+│                                                                                                                                         │
+│  Student profile:                                                                                                                       │
+│  Riya, final-year B.Sc. student. Wants a Data Analyst job.                                                                              │
+│  Knows: Python basics (variables, loops, functions, lists), SQL basics (SELECT, WHERE, ORDER BY),                                       │
+│  Excel (formulas, sorting, simple charts). Has not used pandas, Power BI or Tableau.                                                    │
+│  Can study about 3 hours a day.                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────── 📋 Task Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Started                                                                                                                           │
+│  Name: Using the prioritised skill gaps (given to you as context), prepare a day-wise 2-week study plan for the student. The student    │
+│  can study about 3 hours a day.                                                                                                         │
+│  ID: 25be5848-7e1d-4f0c-9c71-a585b01e56d8                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Task: Using the prioritised skill gaps (given to you as context), prepare a day-wise 2-week study plan for the student. The student    │
+│  can study about 3 hours a day.                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────── 🔧 Tool Execution Started (#3) ─────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Args: {'context': 'The student Riya has 3 hours a day to study for a 2-week period. Her prioritised skill gaps are:\n1. SQL (High      │
+│  priority): Cannot perform multi-table JOINs, subqueries, or aggregations (GR...                                                        │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────── 🤖 Agent Started ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+  Agent: Study Plan Coach                                                                                                                │
+│                                                                                                                                         │
+│  Task: Prepare a day-wise 2-week study plan (Day 1 to Day 14) for the student. Each day must include: topic, what to do (with one free  │
+│  resource), and a small task to prove progress. High-priority gaps must come first. End with a short mock-interview checklist.          │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Study Plan Coach                                                                                                                │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  Here is the complete, practical 14-day study plan designed specifically for Riya. With 3 hours a day, this plan tackles her            │
+│  highest-priority gaps first (SQL and Python/Pandas), moves through visualization and Excel, and finishes with stats and                │
+│  communication.                                                                                                                         │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Riya’s 2-Week Data Skill-Up Plan**                                                                                               │
+│                                                                                                                                         │
+│  #### **Phase 1: High-Priority Gaps (SQL & Python)**                                                                                    │
+│                                                                                                                                         │
+│  *   **Day 1: SQL Fundamentals – Multi-table JOINs**                                                                                    │
+│      *   **What to do:** Learn INNER, LEFT, RIGHT, and FULL OUTER JOINs to combine multiple tables.                                     │
+│      *   **Free Resource:** [Mode Analytics SQL Tutorial - Joining Data](https://mode.com/sql-tutorial/sql-joins)                       │
+│      *   **Small Task:** Write a query that joins three tables (e.g., `users`, `orders`, `products`) and return total spending per      │
+│  user. Save the query text.                                                                                                             │
+│  *   **Day 2: SQL – Aggregations & Grouping**                                                                                           │
+│      *   **What to do:** Master `GROUP BY`, `HAVING`, and aggregate functions (`SUM`, `AVG`, `COUNT`).                                  │
+│      *   **Free Resource:** [SQLZoo - SUM and COUNT](https://sqlzoo.net/wiki/SUM_and_COUNT)                                             │
+│      *   **Small Task:** Write a query using `GROUP BY` and `HAVING` to find all product categories with an average price greater than  │
+│  $50.                                                                                                                                   │
+│  *   **Day 3: SQL – Subqueries & Common Table Expressions (CTEs)**                                                                      │
+│      *   **What to do:** Learn how to write subqueries in the `WHERE` and `FROM` clauses, and clean up complex queries using `WITH`     │
+│  (CTEs).                                                                                                                                │
+│      *   **Free Resource:** [DataCamp's Free SQL Course (Subqueries module)](https://www.datacamp.com/courses/intro-to-sql) *(Free      │
+│  tier)*                                                                                                                                 │
+│      *   **Small Task:** Write a query using a CTE to find customers who spent more than the overall average customer spend.            │
+│  *   **Day 4: Python & Pandas – Dataframe Basics & Inspection**                                                                         │
+│      *   **What to do:** Learn how to load CSVs using Pandas, inspect dataframes (`head()`, `info()`, `describe()`), and select         │
+│  specific rows/columns.                                                                                                                 │
+│      *   **Free Resource:** [Kaggle Pandas Course - Creating, Reading, and Writing](https://www.kaggle.com/learn/pandas)                │
+│      *   **Small Task:** Load a public CSV dataset into a Jupyter Notebook and write a line of code that outputs the shape and column   │
+│  data types.                                                                                                                            │
+│  *   **Day 5: Python & Pandas – Data Cleaning Workflows**                                                                               │
+│      *   **What to do:** Handle missing values (`dropna()`, `fillna()`), fix data types, and remove duplicates.                         │
+│      *   **Free Resource:** [Real Python - Pandas Data Cleaning Tutorial](https://realpython.com/pandas-data-cleaning/)                 │
+│      *   **Small Task:** Take a messy dataframe, drop duplicates, fill missing numerical values with the median, and output a clean     │
+│  summary.                                                                                                                               │
+│  *   **Day 6: Python & Pandas – Filtering, Grouping & Aggregating**                                                                     │
+│      *   **What to do:** Practice conditional filtering and using `.groupby()` in Pandas to mirror SQL aggregations.                    │
+│      *   **Free Resource:** [Pandas Documentation - GroupBy:                                                                            │
+│  split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html)                                                           │
+│      *   **Small Task:** Using a pandas dataframe, group data by a categorical column and calculate the mean of a numeric column.       │
+│  Screenshot your output.                                                                                                                │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 2: Medium-Priority Gaps (Power BI & Excel)**                                                                              │
+│                                                                                                                                         │
+│  *   **Day 7: Power BI / Tableau – Interface & Data Connection**                                                                        │
+│      *   **What to do:** Download Tableau Public (or Power BI Desktop), connect to a CSV file, and understand the basic canvas layout.  │
+│      *   **Free Resource:** [Tableau Free Training Videos - Getting Started](https://www.tableau.com/learn/training/20201)              │
+│      *   **Small Task:** Import a dataset into Tableau Public/Power BI and create a simple bar chart showing sales by region. Save the  │
+│  workbook.                                                                                                                              │
+│  *   **Day 8: Power BI / Tableau – Interactive Dashboards**                                                                             │
+│      *   **What to do:** Learn how to add filters, use tooltips, and link multiple charts together to build an interactive dashboard.   │
+│      *   **Free Resource:** [Maven Analytics Free Tableau/Power BI Dashboards Guide](https://www.mavenanalytics.io/blog) *(Search for   │
+│  beginner dashboard tutorials)*                                                                                                         │
+│      *   **Small Task:** Build a 2-chart dashboard with a global filter (e.g., date picker or region dropdown) that updates both        │
+│  charts simultaneously.                                                                                                                 │
+│  *   **Day 9: Excel – Advanced Lookups (XLOOKUP & VLOOKUP)**                                                                            │
+│      *   **What to do:** Master `XLOOKUP` (and understand legacy `VLOOKUP`/`HLOOKUP`) to pull data across different tables in Excel.    │
+│      *   **Free Resource:** [Microsoft Support - XLOOKUP Function                                                                       │
+│  Guide](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)                               │
+│      *   **Small Task:** Create a mini spreadsheet with two tabs and use `XLOOKUP` to pull a specific product price from Tab 2 into     │
+│  Tab 1.                                                                                                                                 │
+│  *   **Day 10: Excel – Pivot Tables & Basic Data Modeling**                                                                             │
+│      *   **What to do:** Learn how to summarize large datasets using Pivot Tables and set up simple relationships between tables in     │
+│  Excel.                                                                                                                                 │
+│      *   **Free Resource:** [Excel Easy - Pivot Tables Tutorial](https://www.excel-easy.com/data-analysis/pivot-tables.html)            │
+│      *   **Small Task:** Build a Pivot Table that displays total sales broken down by month and product category.                       │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 3: Low-Priority Gaps (Stats & Communication) + Integration**                                                              │
+│                                                                                                                                         │
+│  *   **Day 11: Basic Statistics – A/B Testing Concepts**                                                                                │
+│      *   **What to do:** Understand the core concepts of A/B testing: control vs. variant, conversion rates, and p-values (statistical  │
+│  significance).                                                                                                                         │
+│      *   **Free Resource:** [Khan Academy - Significance Testing (Hypothesis                                                            │
+│  Testing)](https://www.khan.academy/math/statistics-probability/significance-testing-one-sample)                                        │
+│      *   **Small Task:** Write a 3-sentence explanation of what a p-value means in the context of an A/B test for a new website         │
+│  checkout button.                                                                                                                       │
+│  *   **Day 12: Communication – Translating Technical Findings**                                                                         │
+│      *   **What to do:** Learn the "BLUF" (Bottom Line Up Front) method to summarize data findings for non-technical stakeholders       │
+│  without jargon.                                                                                                                        │
+│      *   **Free Resource:** [Harvard Business Review - How to Make Data Talk](https://hbr.org/2013/04/how-to-make-data-talk)            │
+│      *   **Small Task:** Draft a 4-bullet Slack message to a Marketing Manager explaining a drop in user sign-ups using plain business  │
+│  language.                                                                                                                              │
+│  *   **Day 13: Capstone Mini-Project (Part 1 - Extraction & Cleaning)**                                                                 │
+│      *   **What to do:** Combine SQL and Python skills. Pull a dataset using a multi-table SQL query, export it, and clean it in a      │
+│  Pandas dataframe.                                                                                                                      │
+│      *   **Free Resource:** Use previous resources as a reference guide.                                                                │
+│      *   **Small Task:** Successfully execute a multi-table JOIN query, bring the output into Python, clean missing values, and print   │
+│  the `.info()` summary.                                                                                                                 │
+│  *   **Day 14: Capstone Mini-Project (Part 2 - Visualization & Communication)**                                                         │
+│      *   **What to do:** Take the cleaned dataset from Day 13, build a quick visualization in Power BI/Tableau, and write up a          │
+│  1-paragraph business summary.                                                                                                          │
+│      *   **Free Resource:** Review your Day 8 and Day 12 notes.                                                                         │
+│      *   **Small Task:** Complete the visualization, export an image of the dashboard, and write your final stakeholder summary. You    │
+│  are officially ready for the mock interview!                                                                                           │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Mock-Interview Checklist**                                                                                                       │
+│  Use this quick checklist to self-assess or run a mock interview before facing a technical hiring manager:                              │
+│                                                                                                                                         │
+│  *   [ ] **SQL Confidence:** Can I live-code a `LEFT JOIN` combined with a `GROUP BY` and `HAVING` clause without looking up syntax?    │
+│  *   [ ] **Pandas Fluency:** Can I explain how I handle missing values and drop duplicates in a dataframe step-by-step?                 │
+│  *   [ ] **Dashboard Walkthrough:** Can I open my Tableau/Power BI dashboard and explain *why* I chose specific charts to answer a      │
+│  business question?                                                                                                                     │
+│  *   [ ] **Excel Proficiency:** Can I comfortably explain the advantages of `XLOOKUP` over `VLOOKUP` and build a Pivot Table on the     │
+│  fly?                                                                                                                                   │
+│  *   [ ] **Stakeholder Translation:** Can I explain a complex technical metric (like statistical significance/p-value) to someone with  │
+│  zero data background using simple analogies?                                                                                           │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────── ✅ Tool Execution Completed (#3) ────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Tool Completed                                                                                                                         │
+│  Tool: delegate_work_to_coworker                                                                                                        │
+│  Output: Here is the complete, practical 14-day study plan designed specifically for Riya. With 3 hours a day, this plan tackles her    │
+│  highest-priority gaps first (SQL and Python/Pandas), moves through visualization and Excel, and finishes with stats and                │
+│  communication.                                                                                                                         │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Riya’s 2-Week Data Skill-Up Plan**                                                                                               │
+│                                                                                                                                         │
+│  #### **Phase 1: High-Priority Gaps (SQL & Python)**                                                                                    │
+│                                                                                                                                         │
+│  *   **Day 1: SQL Fundamentals – Multi-table JOINs**                                                                                    │
+│      *   **What to do:** Learn INNER, LEFT, RIGHT, and FULL OUTER JOINs to combine multiple tables.                                     │
+│      *   **Free Resource:** [Mode Analytics SQL Tutorial - Joining Data](https://mode.com/sql-tutorial/sql-joins)                       │
+│      *   **Small Task:** Write a query that joins three tables (e.g., `users`, `orders`, `products`) and return total spending per      │
+│  user. Save the query text.                                                                                                             │
+│  *   **Day 2: SQL – Aggregations & Grouping**                                                                                           │
+│      *   **What to do:** Master `GROUP BY`, `HAVING`, and aggregate functions (`SUM`, `AVG`, `COUNT`).                                  │
+│      *   **Free Resource:** [SQLZoo - SUM and COUNT](https://sqlzoo.net/wiki/SUM_and_COUNT)                                             │
+│      *   **Small Task:** Write a query using `GROUP BY` and `HAVING` to find all product categories with an average price greater than  │
+│  $50.                                                                                                                                   │
+│  *   **Day 3: SQL – Subqueries & Common Table Expressions (CTEs)**                                                                      │
+│      *   **What to do:** Learn how to write subqueries in the `WHERE` and `FROM` clauses, and clean up complex queries using `WITH`     │
+│  (CTEs).                                                                                                                                │
+│      *   **Free Resource:** [DataCamp's Free SQL Course (Subqueries module)](https://www.datacamp.com/courses/intro-to-sql) *(Free      │
+│  tier)*                                                                                                                                 │
+│      *   **Small Task:** Write a query using a CTE to find customers who spent more than the overall average customer spend.            │
+│  *   **Day 4: Python & Pandas – Dataframe Basics & Inspection**                                                                         │
+│      *   **What to do:** Learn how to load CSVs using Pandas, inspect dataframes (`head()`, `info()`, `describe()`), and select         │
+│  specific rows/columns.                                                                                                                 │
+│      *   **Free Resource:** [Kaggle Pandas Course - Creating, Reading, and Writing](https://www.kaggle.com/learn/pandas)                │
+│      *   **Small Task:** Load a public CSV dataset into a Jupyter Notebook and write a line of code that outputs the shape and column   │
+│  data types.                                                                                                                            │
+│  *   **Day 5: Python & Pandas – Data Cleaning Workflows**                                                                               │
+│      *   **What to do:** Handle missing values (`dropna()`, `fillna()`), fix data types, and remove duplicates.                         │
+│      *   **Free Resource:** [Real Python - Pandas Data Cleaning Tutorial](https://realpython.com/pandas-data-cleaning/)                 │
+│      *   **Small Task:** Take a messy dataframe, drop duplicates, fill missing numerical values with the median, and output a clean     │
+│  summary.                                                                                                                               │
+│  *   **Day 6: Python & Pandas – Filtering, Grouping & Aggregating**                                                                     │
+│      *   **What to do:** Practice conditional filtering and using `.groupby()` in Pandas to mirror SQL aggregations.                    │
+│      *   **Free Resource:** [Pandas Documentation - GroupBy:                                                                            │
+│  split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html)                                                           │
+│      *   **Small Task:** Using a pandas dataframe, group data by a categorical column and calculate the mean of a numeric column.       │
+│  Screenshot your output.                                                                                                                │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 2: Medium-Priority Gaps (Power BI & Excel)**                                                                              │
+│                                                                                                                                         │
+│  *   **Day 7: Power BI / Tableau – Interface & Data Connection**                                                                        │
+│      *   **What to do:** Download Tableau Public (or Power BI Desktop), connect to a CSV file, and understand the basic canvas layout.  │
+│      *   **Free Resource:** [Tableau Free Training Videos - Getting Started](https://www.tableau.com/learn/training/20201)              │
+│      *   **Small Task:** Import a dataset into Tableau Public/Power BI and create a simple bar chart showing sales by region. Save the  │
+│  workbook.                                                                                                                              │
+│  *   **Day 8: Power BI / Tableau – Interactive Dashboards**                                                                             │
+│      *   **What to do:** Learn how to add filters, use tooltips, and link multiple charts together to build an interactive dashboard.   │
+│      *   **Free Resource:** [Maven Analytics Free Tableau/Power BI Dashboards Guide](https://www.mavenanalytics.io/blog) *(Search for   │
+│  beginner dashboard tutorials)*                                                                                                         │
+│      *   **Small Task:** Build a 2-chart dashboard with a global filter (e.g., date picker or region dropdown) that updates both        │
+│  charts simultaneously.                                                                                                                 │
+│  *   **Day 9: Excel – Advanced Lookups (XLOOKUP & VLOOKUP)**                                                                            │
+│      *   **What to do:** Master `XLOOKUP` (and understand legacy `VLOOKUP`/`HLOOKUP`) to pull data across different tables in Excel.    │
+│      *   **Free Resource:** [Microsoft Support - XLOOKUP Function                                                                       │
+│  Guide](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)                               │
+│      *   **Small Task:** Create a mini spreadsheet with two tabs and use `XLOOKUP` to pull a specific product price from Tab 2 into     │
+│  Tab 1.                                                                                                                                 │
+│  *   **Day 10: Excel – Pivot Tables & Basic Data Modeling**                                                                             │
+│      *   **What to do:** Learn how to summarize large datasets using Pivot Tables and set up simple relationships between tables in     │
+│  Excel.                                                                                                                                 │
+│      *   **Free Resource:** [Excel Easy - Pivot Tables Tutorial](https://www.excel-easy.com/data-analysis/pivot-tables.html)            │
+│      *   **Small Task:** Build a Pivot Table that displays total sales broken down by month and product category.                       │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 3: Low-Priority Gaps (Stats & Communication) + Integration**                                                              │
+│                                                                                                                                         │
+│  *   **Day 11: Basic Statistics – A/B Testing Concepts**                                                                                │
+│      *   **What to do:** Understand the core concepts of A/B testing: control vs. variant, conversion rates, and p-values (statistical  │
+│  significance).                                                                                                                         │
+│      *   **Free Resource:** [Khan Academy - Significance Testing (Hypothesis                                                            │
+│  Testing)](https://www.khan.academy/math/statistics-probability/significance-testing-one-sample)                                        │
+│      *   **Small Task:** Write a 3-sentence explanation of what a p-value means in the context of an A/B test for a new website         │
+│  checkout button.                                                                                                                       │
+│  *   **Day 12: Communication – Translating Technical Findings**                                                                         │
+│      *   **What to do:** Learn the "BLUF" (Bottom Line Up Front) method to summarize data findings for non-technical stakeholders       │
+│  without jargon.                                                                                                                        │
+│      *   **Free Resource:** [Harvard Business Review - How to Make Data Talk](https://hbr.org/2013/04/how-to-make-data-talk)            │
+│      *   **Small Task:** Draft a 4-bullet Slack message to a Marketing Manager explaining a drop in user sign-ups using plain business  │
+│  language.                                                                                                                              │
+│  *   **Day 13: Capstone Mini-Project (Part 1 - Extraction & Cleaning)**                                                                 │
+│      *   **What to do:** Combine SQL and Python skills. Pull a dataset using a multi-table SQL query, export it, and clean it in a      │
+│  Pandas dataframe.                                                                                                                      │
+│      *   **Free Resource:** Use previous resources as a reference guide.                                                                │
+│      *   **Small Task:** Successfully execute a multi-table JOIN query, bring the output into Python, clean missing values, and print   │
+│  the `.info()` summary.                                                                                                                 │
+│  *   **Day 14: Capstone Mini-Project (Part 2 - Visualization & Communication)**                                                         │
+│      *   **What to do:** Take the cleaned dataset from Day 13, build a quick visualization in Power BI/Tableau, and write up a          │
+│  1-paragraph business summary.                                                                                                          │
+│      *   **Free Resource:** Review your Day 8 and Day 12 notes.                                                                         │
+│      *   **Small Task:** Complete the visualization, export an image of the dashboard, and write your final stakeholder summary. You    │
+│  are officially ready for the mock interview!                                                                                           │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Mock-Interview Checklist**                                                                                                       │
+│  Use this quick checklist to self-assess or run a mock interview before facing a technical hiring manager:                              │
+│                                                                                                                                         │
+│  *   [ ] **SQL Confidence:** Can I live-code a `LEFT JOIN` combined with a `GROUP BY` and `HAVING` clause without looking up syntax?    │
+│  *   [ ] **Pandas Fluency:** Can I explain how I handle missing values and drop duplicates in a dataframe step-by-step?                 │
+│  *   [ ] **Dashboard Walkthrough:** Can I open my Tableau/Power BI dashboard and explain *why* I chose specific charts to answer a      │
+│  business question?                                                                                                                     │
+│  *   [ ] **Excel Proficiency:** Can I comfortably explain the advantages of `XLOOKUP` over `VLOOKUP` and build a Pivot Table on the     │
+│  fly?                                                                                                                                   │
+│  *   [ ] **Stakeholder Translation:** Can I explain a complex technical metric (like statistical significance/p-value) to someone with  │
+│  zero data background using simple analogies?                                                                                           │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'gemini-3.5-flash-lite': assuming one token per four characters because a native token count is unavailable.
+[35m[Finalize] todos_count=0, todos_with_results=0[0m
+┌───────────────────────────────────────────────────────── ✅ Agent Final Answer ─────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│  Final Answer:                                                                                                                          │
+│  # Riya’s 2-Week Data Skill-Up Plan                                                                                                     │
+│                                                                                                                                         │
+│  #### **Phase 1: High-Priority Gaps (SQL & Python)**                                                                                    │
+│                                                                                                                                         │
+│  *   **Day 1: SQL Fundamentals – Multi-table JOINs**                                                                                    │
+│      *   **What to do:** Learn INNER, LEFT, RIGHT, and FULL OUTER JOINs to combine multiple tables.                                     │
+│      *   **Free Resource:** [Mode Analytics SQL Tutorial - Joining Data](https://mode.com/sql-tutorial/sql-joins)                       │
+│      *   **Small Task:** Write a query that joins three tables (e.g., `users`, `orders`, `products`) and return total spending per      │
+│  user. Save the query text.                                                                                                             │
+│  *   **Day 2: SQL – Aggregations & Grouping**                                                                                           │
+│      *   **What to do:** Master `GROUP BY`, `HAVING`, and aggregate functions (`SUM`, `AVG`, `COUNT`).                                  │
+│      *   **Free Resource:** [SQLZoo - SUM and COUNT](https://sqlzoo.net/wiki/SUM_and_COUNT)                                             │
+│      *   **Small Task:** Write a query using `GROUP BY` and `HAVING` to find all product categories with an average price greater than  │
+│  $50.                                                                                                                                   │
+│  *   **Day 3: SQL – Subqueries & Common Table Expressions (CTEs)**                                                                      │
+│      *   **What to do:** Learn how to write subqueries in the `WHERE` and `FROM` clauses, and clean up complex queries using `WITH`     │
+│  (CTEs).                                                                                                                                │
+│      *   **Free Resource:** [DataCamp's Free SQL Course (Subqueries module)](https://www.datacamp.com/courses/intro-to-sql) *(Free      │
+│  tier)*                                                                                                                                 │
+│      *   **Small Task:** Write a query using a CTE to find customers who spent more than the overall average customer spend.            │
+│  *   **Day 4: Python & Pandas – Dataframe Basics & Inspection**                                                                         │
+│      *   **What to do:** Learn how to load CSVs using Pandas, inspect dataframes (`head()`, `info()`, `describe()`), and select         │
+│  specific rows/columns.                                                                                                                 │
+│      *   **Free Resource:** [Kaggle Pandas Course - Creating, Reading, and Writing](https://www.kaggle.com/learn/pandas)                │
+│      *   **Small Task:** Load a public CSV dataset into a Jupyter Notebook and write a line of code that outputs the shape and column   │
+│  data types.                                                                                                                            │
+│  *   **Day 5: Python & Pandas – Data Cleaning Workflows**                                                                               │
+│      *   **What to do:** Handle missing values (`dropna()`, `fillna()`), fix data types, and remove duplicates.                         │
+│      *   **Free Resource:** [Real Python - Pandas Data Cleaning Tutorial](https://realpython.com/pandas-data-cleaning/)                 │
+│      *   **Small Task:** Take a messy dataframe, drop duplicates, fill missing numerical values with the median, and output a clean     │
+│  summary.                                                                                                                               │
+│  *   **Day 6: Python & Pandas – Filtering, Grouping & Aggregating**                                                                     │
+│      *   **What to do:** Practice conditional filtering and using `.groupby()` in Pandas to mirror SQL aggregations.                    │
+│      *   **Free Resource:** [Pandas Documentation - GroupBy:                                                                            │
+│  split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html)                                                           │
+│      *   **Small Task:** Using a pandas dataframe, group data by a categorical column and calculate the mean of a numeric column.       │
+│  Screenshot your output.                                                                                                                │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 2: Medium-Priority Gaps (Power BI & Excel)**                                                                              │
+│                                                                                                                                         │
+│  *   **Day 7: Power BI / Tableau – Interface & Data Connection**                                                                        │
+│      *   **What to do:** Download Tableau Public (or Power BI Desktop), connect to a CSV file, and understand the basic canvas layout.  │
+│      *   **Free Resource:** [Tableau Free Training Videos - Getting Started](https://www.tableau.com/learn/training/20201)              │
+│      *   **Small Task:** Import a dataset into Tableau Public/Power BI and create a simple bar chart showing sales by region. Save the  │
+│  workbook.                                                                                                                              │
+│  *   **Day 8: Power BI / Tableau – Interactive Dashboards**                                                                             │
+│      *   **What to do:** Learn how to add filters, use tooltips, and link multiple charts together to build an interactive dashboard.   │
+│      *   **Free Resource:** [Maven Analytics Free Tableau/Power BI Dashboards Guide](https://www.mavenanalytics.io/blog) *(Search for   │
+│  beginner dashboard tutorials)*                                                                                                         │
+│      *   **Small Task:** Build a 2-chart dashboard with a global filter (e.g., date picker or region dropdown) that updates both        │
+│  charts simultaneously.                                                                                                                 │
+│  *   **Day 9: Excel – Advanced Lookups (XLOOKUP & VLOOKUP)**                                                                            │
+│      *   **What to do:** Master `XLOOKUP` (and understand legacy `VLOOKUP`/`HLOOKUP`) to pull data across different tables in Excel.    │
+│      *   **Free Resource:** [Microsoft Support - XLOOKUP Function                                                                       │
+│  Guide](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)                               │
+│      *   **Small Task:** Create a mini spreadsheet with two tabs and use `XLOOKUP` to pull a specific product price from Tab 2 into     │
+│  Tab 1.                                                                                                                                 │
+│  *   **Day 10: Excel – Pivot Tables & Basic Data Modeling**                                                                             │
+│      *   **What to do:** Learn how to summarize large datasets using Pivot Tables and set up simple relationships between tables in     │
+│  Excel.                                                                                                                                 │
+│      *   **Free Resource:** [Excel Easy - Pivot Tables Tutorial](https://www.excel-easy.com/data-analysis/pivot-tables.html)            │
+│      *   **Small Task:** Build a Pivot Table that displays total sales broken down by month and product category.                       │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 3: Low-Priority Gaps (Stats & Communication) + Integration**                                                              │
+│                                                                                                                                         │
+│  *   **Day 11: Basic Statistics – A/B Testing Concepts**                                                                                │
+│      *   **What to do:** Understand the core concepts of A/B testing: control vs. variant, conversion rates, and p-values (statistical  │
+│  significance).                                                                                                                         │
+│      *   **Free Resource:** [Khan Academy - Significance Testing (Hypothesis                                                            │
+│  Testing)](https://www.khan.academy/math/statistics-probability/significance-testing-one-sample)                                        │
+│      *   **Small Task:** Write a 3-sentence explanation of what a p-value means in the context of an A/B test for a new website         │
+│  checkout button.                                                                                                                       │
+│  *   **Day 12: Communication – Translating Technical Findings**                                                                         │
+│      *   **What to do:** Learn the "BLUF" (Bottom Line Up Front) method to summarize data findings for non-technical stakeholders       │
+│  without jargon.                                                                                                                        │
+│      *   **Free Resource:** [Harvard Business Review - How to Make Data Talk](https://hbr.org/2013/04/how-to-make-data-talk)            │
+│      *   **Small Task:** Draft a 4-bullet Slack message to a Marketing Manager explaining a drop in user sign-ups using plain business  │
+│  language.                                                                                                                              │
+│  *   **Day 13: Capstone Mini-Project (Part 1 - Extraction & Cleaning)**                                                                 │
+│      *   **What to do:** Combine SQL and Python skills. Pull a dataset using a multi-table SQL query, export it, and clean it in a      │
+│  Pandas dataframe.                                                                                                                      │
+│      *   **Free Resource:** Use previous resources as a reference guide.                                                                │
+│      *   **Small Task:** Successfully execute a multi-table JOIN query, bring the output into Python, clean missing values, and print   │
+│  the `.info()` summary.                                                                                                                 │
+│  *   **Day 14: Capstone Mini-Project (Part 2 - Visualization & Communication)**                                                         │
+│      *   **What to do:** Take the cleaned dataset from Day 13, build a quick visualization in Power BI/Tableau, and write up a          │
+│  1-paragraph business summary.                                                                                                          │
+│      *   **Free Resource:** Review your Day 8 and Day 12 notes.                                                                         │
+│      *   **Small Task:** Complete the visualization, export an image of the dashboard, and write your final stakeholder summary. You    │
+│  are officially ready for the mock interview!                                                                                           │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Mock-Interview Checklist**                                                                                                       │
+│  Use this quick checklist to self-assess or run a mock interview before facing a technical hiring manager:                              │
+│                                                                                                                                         │
+│  *   [ ] **SQL Confidence:** Can I live-code a `LEFT JOIN` combined with a `GROUP BY` and `HAVING` clause without looking up syntax?    │
+│  *   [ ] **Pandas Fluency:** Can I explain how I handle missing values and drop duplicates in a dataframe step-by-step?                 │
+│  *   [ ] **Dashboard Walkthrough:** Can I open my Tableau/Power BI dashboard and explain *why* I chose specific charts to answer a      │
+│  business question?                                                                                                                     │
+│  *   [ ] **Excel Proficiency:** Can I comfortably explain the advantages of `XLOOKUP` over `VLOOKUP` and build a Pivot Table on the     │
+│  fly?                                                                                                                                   │
+│  *   [ ] **Stakeholder Translation:** Can I explain a complex technical metric (like statistical significance/p-value) to someone with  │
+│  zero data background using simple analogies?                                                                                           │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[08:52:03] TASK DONE by 'Placement Officer': Using the prioritised skill gaps (given to you as context), prepare a 
+┌────────────────────────────────────────────────────────── 📋 Task Completion ───────────────────────────────────────────────────────────┐
+│                                                                                                                                         │
+│  Task Completed                                                                                                                         │
+│  Name: Using the prioritised skill gaps (given to you as context), prepare a day-wise 2-week study plan for the student. The student    │
+│  can study about 3 hours a day.                                                                                                         │
+│  Agent: Placement Officer                                                                                                               │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────── Crew Completion ────────────────────────────────────────────────────────────┐
+│                                                                                                                                         
+Time taken: 19.6 s
+Usage metrics: {'total_tokens': 60620, 'prompt_tokens': 37420, 'cached_prompt_tokens': 0, 'completion_tokens': 23200, 'reasoning_tokens': 0, 'cache_creation_tokens': 0, 'successful_requests': 36}
+│
+│  Crew Execution Completed                                                                                                               │
+│  Name: crew                                                                                                                             │
+│  ID: 832bedf5-3f5b-455f-bb8b-36ca20bf9e21                                                                                               │
+│  Final Output: # Riya’s 2-Week Data Skill-Up Plan                                                                                       │
+│                                                                                                                                         │
+│  #### **Phase 1: High-Priority Gaps (SQL & Python)**                                                                                    │
+│                                                                                                                                         │
+│  *   **Day 1: SQL Fundamentals – Multi-table JOINs**                                                                                    │
+│      *   **What to do:** Learn INNER, LEFT, RIGHT, and FULL OUTER JOINs to combine multiple tables.                                     │
+│      *   **Free Resource:** [Mode Analytics SQL Tutorial - Joining Data](https://mode.com/sql-tutorial/sql-joins)                       │
+│      *   **Small Task:** Write a query that joins three tables (e.g., `users`, `orders`, `products`) and return total spending per      │
+│  user. Save the query text.                                                                                                             │
+│  *   **Day 2: SQL – Aggregations & Grouping**                                                                                           │
+│      *   **What to do:** Master `GROUP BY`, `HAVING`, and aggregate functions (`SUM`, `AVG`, `COUNT`).                                  │
+│      *   **Free Resource:** [SQLZoo - SUM and COUNT](https://sqlzoo.net/wiki/SUM_and_COUNT)                                             │
+│      *   **Small Task:** Write a query using `GROUP BY` and `HAVING` to find all product categories with an average price greater than  │
+│  $50.                                                                                                                                   │
+│  *   **Day 3: SQL – Subqueries & Common Table Expressions (CTEs)**                                                                      │
+│      *   **What to do:** Learn how to write subqueries in the `WHERE` and `FROM` clauses, and clean up complex queries using `WITH`     │
+│  (CTEs).                                                                                                                                │
+│      *   **Free Resource:** [DataCamp's Free SQL Course (Subqueries module)](https://www.datacamp.com/courses/intro-to-sql) *(Free      │
+│  tier)*                                                                                                                                 │
+│      *   **Small Task:** Write a query using a CTE to find customers who spent more than the overall average customer spend.            │
+│  *   **Day 4: Python & Pandas – Dataframe Basics & Inspection**                                                                         │
+│      *   **What to do:** Learn how to load CSVs using Pandas, inspect dataframes (`head()`, `info()`, `describe()`), and select         │
+│  specific rows/columns.                                                                                                                 │
+│      *   **Free Resource:** [Kaggle Pandas Course - Creating, Reading, and Writing](https://www.kaggle.com/learn/pandas)                │
+│      *   **Small Task:** Load a public CSV dataset into a Jupyter Notebook and write a line of code that outputs the shape and column   │
+│  data types.                                                                                                                            │
+│  *   **Day 5: Python & Pandas – Data Cleaning Workflows**                                                                               │
+│      *   **What to do:** Handle missing values (`dropna()`, `fillna()`), fix data types, and remove duplicates.                         │
+│      *   **Free Resource:** [Real Python - Pandas Data Cleaning Tutorial](https://realpython.com/pandas-data-cleaning/)                 │
+│      *   **Small Task:** Take a messy dataframe, drop duplicates, fill missing numerical values with the median, and output a clean     │
+│  summary.                                                                                                                               │
+│  *   **Day 6: Python & Pandas – Filtering, Grouping & Aggregating**                                                                     │
+│      *   **What to do:** Practice conditional filtering and using `.groupby()` in Pandas to mirror SQL aggregations.                    │
+│      *   **Free Resource:** [Pandas Documentation - GroupBy:                                                                            │
+│  split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html)                                                           │
+│      *   **Small Task:** Using a pandas dataframe, group data by a categorical column and calculate the mean of a numeric column.       │
+│  Screenshot your output.                                                                                                                │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 2: Medium-Priority Gaps (Power BI & Excel)**                                                                              │
+│                                                                                                                                         │
+│  *   **Day 7: Power BI / Tableau – Interface & Data Connection**                                                                        │
+│      *   **What to do:** Download Tableau Public (or Power BI Desktop), connect to a CSV file, and understand the basic canvas layout.  │
+│      *   **Free Resource:** [Tableau Free Training Videos - Getting Started](https://www.tableau.com/learn/training/20201)              │
+│      *   **Small Task:** Import a dataset into Tableau Public/Power BI and create a simple bar chart showing sales by region. Save the  │
+│  workbook.                                                                                                                              │
+│  *   **Day 8: Power BI / Tableau – Interactive Dashboards**                                                                             │
+│      *   **What to do:** Learn how to add filters, use tooltips, and link multiple charts together to build an interactive dashboard.   │
+│      *   **Free Resource:** [Maven Analytics Free Tableau/Power BI Dashboards Guide](https://www.mavenanalytics.io/blog) *(Search for   │
+│  beginner dashboard tutorials)*                                                                                                         │
+│      *   **Small Task:** Build a 2-chart dashboard with a global filter (e.g., date picker or region dropdown) that updates both        │
+│  charts simultaneously.                                                                                                                 │
+│  *   **Day 9: Excel – Advanced Lookups (XLOOKUP & VLOOKUP)**                                                                            │
+│      *   **What to do:** Master `XLOOKUP` (and understand legacy `VLOOKUP`/`HLOOKUP`) to pull data across different tables in Excel.    │
+│      *   **Free Resource:** [Microsoft Support - XLOOKUP Function                                                                       │
+│  Guide](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)                               │
+│      *   **Small Task:** Create a mini spreadsheet with two tabs and use `XLOOKUP` to pull a specific product price from Tab 2 into     │
+│  Tab 1.                                                                                                                                 │
+│  *   **Day 10: Excel – Pivot Tables & Basic Data Modeling**                                                                             │
+│      *   **What to do:** Learn how to summarize large datasets using Pivot Tables and set up simple relationships between tables in     │
+│  Excel.                                                                                                                                 │
+│      *   **Free Resource:** [Excel Easy - Pivot Tables Tutorial](https://www.excel-easy.com/data-analysis/pivot-tables.html)            │
+│      *   **Small Task:** Build a Pivot Table that displays total sales broken down by month and product category.                       │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  #### **Phase 3: Low-Priority Gaps (Stats & Communication) + Integration**                                                              │
+│                                                                                                                                         │
+│  *   **Day 11: Basic Statistics – A/B Testing Concepts**                                                                                │
+│      *   **What to do:** Understand the core concepts of A/B testing: control vs. variant, conversion rates, and p-values (statistical  │
+│  significance).                                                                                                                         │
+│      *   **Free Resource:** [Khan Academy - Significance Testing (Hypothesis                                                            │
+│  Testing)](https://www.khan.academy/math/statistics-probability/significance-testing-one-sample)                                        │
+│      *   **Small Task:** Write a 3-sentence explanation of what a p-value means in the context of an A/B test for a new website         │
+│  checkout button.                                                                                                                       │
+│  *   **Day 12: Communication – Translating Technical Findings**                                                                         │
+│      *   **What to do:** Learn the "BLUF" (Bottom Line Up Front) method to summarize data findings for non-technical stakeholders       │
+│  without jargon.                                                                                                                        │
+│      *   **Free Resource:** [Harvard Business Review - How to Make Data Talk](https://hbr.org/2013/04/how-to-make-data-talk)            │
+│      *   **Small Task:** Draft a 4-bullet Slack message to a Marketing Manager explaining a drop in user sign-ups using plain business  │
+│  language.                                                                                                                              │
+│  *   **Day 13: Capstone Mini-Project (Part 1 - Extraction & Cleaning)**                                                                 │
+│      *   **What to do:** Combine SQL and Python skills. Pull a dataset using a multi-table SQL query, export it, and clean it in a      │
+│  Pandas dataframe.                                                                                                                      │
+│      *   **Free Resource:** Use previous resources as a reference guide.                                                                │
+│      *   **Small Task:** Successfully execute a multi-table JOIN query, bring the output into Python, clean missing values, and print   │
+│  the `.info()` summary.                                                                                                                 │
+│  *   **Day 14: Capstone Mini-Project (Part 2 - Visualization & Communication)**                                                         │
+│      *   **What to do:** Take the cleaned dataset from Day 13, build a quick visualization in Power BI/Tableau, and write up a          │
+│  1-paragraph business summary.                                                                                                          │
+│      *   **Free Resource:** Review your Day 8 and Day 12 notes.                                                                         │
+│      *   **Small Task:** Complete the visualization, export an image of the dashboard, and write your final stakeholder summary. You    │
+│  are officially ready for the mock interview!                                                                                           │
+│                                                                                                                                         │
+│  ---                                                                                                                                    │
+│                                                                                                                                         │
+│  ### **Mock-Interview Checklist**                                                                                                       │
+│  Use this quick checklist to self-assess or run a mock interview before facing a technical hiring manager:                              │
+│                                                                                                                                         │
+│  *   [ ] **SQL Confidence:** Can I live-code a `LEFT JOIN` combined with a `GROUP BY` and `HAVING` clause without looking up syntax?    │
+│  *   [ ] **Pandas Fluency:** Can I explain how I handle missing values and drop duplicates in a dataframe step-by-step?                 │
+│  *   [ ] **Dashboard Walkthrough:** Can I open my Tableau/Power BI dashboard and explain *why* I chose specific charts to answer a      │
+│  business question?                                                                                                                     │
+│  *   [ ] **Excel Proficiency:** Can I comfortably explain the advantages of `XLOOKUP` over `VLOOKUP` and build a Pivot Table on the     │
+│  fly?                                                                                                                                   │
+│  *   [ ] **Stakeholder Translation:** Can I explain a complex technical metric (like statistical significance/p-value) to someone with  │
+│  zero data background using simple analogies?                                                                                           │
+│                                                                                                                                         │
+│                                                                                                                                         │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+

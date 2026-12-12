@@ -1,0 +1,3 @@
+[08:50:45] TASK DONE by 'Job Market Analyst': Read this job description and extract the 5 most important skills for 
+[08:50:46] TASK DONE by 'Skill Gap Advisor': Compare the 5 required skills (given to you as context) with this stud
+[08:50:53] TASK DONE by 'Study Plan Coach': Using the prioritised skill gaps (given to you as context), prepare a 

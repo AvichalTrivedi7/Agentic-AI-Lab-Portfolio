@@ -1,0 +1,3 @@
+[08:51:48] TASK DONE by 'Placement Officer': Read this job description and extract the 5 most important skills for 
+[08:51:52] TASK DONE by 'Placement Officer': Compare the 5 required skills (given to you as context) with this stud
+[08:52:03] TASK DONE by 'Placement Officer': Using the prioritised skill gaps (given to you as context), prepare a 
