@@ -1,0 +1,7 @@
+setting,keyword_check_out_of_10,after_my_review_out_of_10
+"baseline: chunk 800, k=4, similarity",9,8
+"chunk 400, k=4, similarity",10,9
+"chunk 1500, k=4, similarity",9,8
+"chunk 800, k=2, similarity",9,8
+"chunk 800, k=8, similarity",9,8
+"chunk 800, k=4, MMR",9,7

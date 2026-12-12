@@ -1,0 +1,60 @@
+Lab 9 RAG run by AVICHAL TRIVEDI on 2026-12-12 09:07:29, LLM gemini-3.5-flash-lite
+
+Task 1: load and split
+  loaded AICTE_Internship_Policy.pdf: 38 pages
+  loaded CHRIST_Student_Handbook_2022-23.pdf: 249 pages
+  loaded UGC_Internship_Research_Internship_Guidelines.pdf: 15 pages
+  total pages: 302
+  chunk_size=800, overlap=100 -> 775 chunks
+  sample chunk 300 ({'source': 'CHRIST_Student_Handbook_2022-23.pdf', 'page': 89}):
+  ---
+a. A student must have at least 85% of the attendance in 
+aggregate at the end of the semester. 
+b. The Vice Chancellor is satisfied with the character and 
+conduct of the student. 
+c. The ESE for the theory courses is generally conducted for 
+100 marks, which are then reduced to the marks limit of the 
+course, by the Office of the Examinations. The duration of 
+an ESE is generally three hours. However, duration and 
+maximum marks, may vary for certain programmes. 
+d. Possession of Hall ticket during the examination is 
+compulsory for ESE which can be downloaded from the 
+Student Login.         
+e. The Registration number of the students is bar-coded 
+which should be pasted by the students on the facing sheet 
+of the answer booklet at the beginning of an examination.
+  ---
+
+Task 2: embed, store, reload, search
+  embedded 775 chunks into chroma_db/chunks_800 in 33.9 s
+  embedded 1399 chunks into chroma_db/chunks_400 in 41.1 s
+  embedded 480 chunks into chroma_db/chunks_1500 in 21.4 s
+  reloaded chroma_db/chunks_800 without re-embedding: 775 vectors in 0.0 s
+  similarity search: 'What happens if a student's attendance is below 85%?' (Chroma returns a distance: lower = more similar)
+  score 0.806 | CHRIST_Student_Handbook_2022-23.pdf p.122 | Attendance as per the University attendance policy is mandatory  for the courses. Marks are awarded based on the assessment  conducted at the end of each design...
+  score 0.815 | CHRIST_Student_Handbook_2022-23.pdf p.132 | their attendance for medical reasons with the prior approval of  the Controller of Examination.  d. Students who are detained due to shortage of attendance will...
+  score 0.841 | CHRIST_Student_Handbook_2022-23.pdf p.132 | write the End Semester Examination (ESE). Approved leave  applications will be considered only if overall attendance is  above 75% on the last instruction day o...
+
+Task 3 and 4: RAG chain (chunk 800, k=4, similarity) on 10 questions
+  baseline: chunk 800, k=4, similarity: 9/10 correct
+
+  Two questions to the LLM WITHOUT RAG:
+  Q: What is the library fine for returning a book late?
+  A (no RAG): [{'type': 'text', 'text': 'The library fine for returning a book late is $0.25 per day for standard books and $1.00 per day for reference or reserve materials. Fines will continue to accrue until the item is returned, up to a maximum limit of $10.00 per item.', 'extras': {'signature': 'EqQBCqEBAVjVB3uFWcCZig2NWe+veYYi+bvkhjVYjS8AQSxShoIydR+Kx78ZeU6ZBc9swHe+9s88uI+9a1d1Vl27XftYbg7y90OCFPp9iDufJP3D/B/yTDYwlaG9HLmOVq192W4q0ISY73oqgPGHqPTq1qUBN8OJFLYDDMbpnfHF9Q3nDmd5nBBZlTsWvhlto8T6hCzQp/je4ZWnK5CYHZ2suh9mCSU='}}]
+  Q: How long is the mandatory internship for UG students under the UGC guidelines, and when is it done?
+  A (no RAG): [{'type': 'text', 'text': 'Under the UGC guidelines, the mandatory internship for undergraduate students spans a duration of **2 to 4 weeks** (or up to 60 to 120 hours). It is typically undertaken **during the summer term** after the completion of the fourth or sixth semester.', 'extras': {'signature': 'EqQBCqEBAVjVB3tlx32V3BCHpR9hnxx5fBUs1HCdi2xDQomnKcYB3fq5d0Pef+HzktylKlST7PxfPc4CdNetoy15ooLsZEuvh49O+V5cWRkvc68y5gSzQNkFrwYHWl6tcK4xFk2pl2Y90VbITP1PkDw3zeHG2QhvbwdJWmoqP7nr9UEtx6OskOp5/Uf/X0tfcsAVc4U+pv4iAP55MjF9KNEjMtGbWMw='}}]
+
+Task 5: experiments
+  chunk 400, k=4, similarity: 10/10 correct
+  chunk 1500, k=4, similarity: 9/10 correct
+  chunk 800, k=2, similarity: 9/10 correct
+  chunk 800, k=8, similarity: 9/10 correct
+  chunk 800, k=4, MMR: 9/10 correct
+
+Summary:
+  9/10  baseline: chunk 800, k=4, similarity
+  10/10  chunk 400, k=4, similarity
+  9/10  chunk 1500, k=4, similarity
+  9/10  chunk 800, k=2, similarity
+  9/10  chunk 800, k=8, similarity
+  9/10  chunk 800, k=4, MMR
