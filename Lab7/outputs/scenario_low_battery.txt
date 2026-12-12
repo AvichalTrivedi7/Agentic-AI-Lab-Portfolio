@@ -1,0 +1,231 @@
+Scenario: low_battery   (run by AVICHAL TRIVEDI, 2026-12-12 08:31:41)
+Start: battery 15%, obstacle on: None
+
+--- Tick 1 | battery 15% | position: dock | parcel: waiting | route: None | blocked: []
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        --> GoToDock [*] -- driving to the dock
+    {-} Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 2 | battery 40% | position: dock | parcel: waiting | route: None | blocked: []
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        --> GoToDock [*] -- charging, 40%
+    {-} Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 3 | battery 65% | position: dock | parcel: waiting | route: None | blocked: []
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 40% (low or charging)
+        --> GoToDock [*] -- charging, 65%
+    {-} Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 4 | battery 90% | position: dock | parcel: waiting | route: None | blocked: []
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 65% (low or charging)
+        --> GoToDock [*] -- charging, 90%
+    {-} Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 5 | battery 100% | position: dock | parcel: waiting | route: None | blocked: []
+[o] Robot [✓]
+    [-] Recharge [✓]
+        -^- Battery low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 90% (low or charging)
+        --> GoToDock [✓] -- fully charged
+    {-} Deliver [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 6 | battery 95% | position: office | parcel: waiting | route: None | blocked: []
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 100%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [*] -- driving to the office
+        -^- Retry other route [-]
+            {-} Try a route [-]
+                --> ChooseRoute [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 7 | battery 90% | position: on the main corridor (1/4) | parcel: carried | route: main corridor | blocked: []
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 95%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel picked up
+        -^- Retry other route [*] -- running [status: 0 failure from 3]
+            {-} Try a route [*]
+                --> ChooseRoute [✓] -- chose main corridor
+                --> PathClear [✓] -- main corridor is clear
+                --> MoveToDestination [*] -- moving, battery 90%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 8 | battery 85% | position: on the main corridor (2/4) | parcel: carried | route: main corridor | blocked: []
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 90%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel picked up
+        -^- Retry other route [*] -- running [status: 0 failure from 3]
+            {-} Try a route [*]
+                --> ChooseRoute [✓] -- chose main corridor
+                --> PathClear [✓] -- main corridor is clear
+                --> MoveToDestination [*] -- moving, battery 85%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 9 | battery 80% | position: on the main corridor (3/4) | parcel: carried | route: main corridor | blocked: []
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 85%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel picked up
+        -^- Retry other route [*] -- running [status: 0 failure from 3]
+            {-} Try a route [*]
+                --> ChooseRoute [✓] -- chose main corridor
+                --> PathClear [✓] -- main corridor is clear
+                --> MoveToDestination [*] -- moving, battery 80%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> Idle at dock [-]
+
+
+--- Tick 10 | battery 70% | position: returning to the dock | parcel: delivered | route: main corridor | blocked: []
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 80%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [*]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel picked up
+        -^- Retry other route [✓] -- succeeded [status: 0 failure from 3]
+            {-} Try a route [✓]
+                --> ChooseRoute [✓] -- chose main corridor
+                --> PathClear [✓] -- main corridor is clear
+                --> MoveToDestination [✓] -- reached the staff room
+        --> DeliverParcel [✓] -- parcel delivered
+        --> ReturnToDock [*] -- returning
+    --> Idle at dock [-]
+
+
+--- Tick 11 | battery 65% | position: dock | parcel: delivered | route: main corridor | blocked: []
+[o] Robot [✓]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 70%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [✓]
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel picked up
+        -^- Retry other route [✓] -- succeeded [status: 0 failure from 3]
+            {-} Try a route [✓]
+                --> ChooseRoute [✓] -- chose main corridor
+                --> PathClear [✓] -- main corridor is clear
+                --> MoveToDestination [✓] -- reached the staff room
+        --> DeliverParcel [✓] -- parcel delivered
+        --> ReturnToDock [✓] -- back at the dock
+    --> Idle at dock [-]
+
+
+--- Tick 12 | battery 65% | position: dock | parcel: delivered | route: main corridor | blocked: []
+[o] Robot [✓]
+    [-] Recharge [✕]
+        -^- Battery low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 65%
+        --> GoToDock [-] -- fully charged
+    {-} Deliver [✕]
+        --> ParcelAvailable [✕] -- parcel delivered
+        --> PickParcel [-] -- parcel picked up
+        -^- Retry other route [-] -- succeeded [status: 0 failure from 3]
+            {-} Try a route [-]
+                --> ChooseRoute [-] -- chose main corridor
+                --> PathClear [-] -- main corridor is clear
+                --> MoveToDestination [-] -- reached the staff room
+        --> DeliverParcel [-] -- parcel delivered
+        --> ReturnToDock [-] -- back at the dock
+    --> Idle at dock [✓] -- success
+
+Job finished after 12 ticks.

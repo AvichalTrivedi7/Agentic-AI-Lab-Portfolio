@@ -1,0 +1,16 @@
+[o] Robot
+    [-] Recharge
+        -^- Battery low?
+            --> BatteryOK
+        --> GoToDock
+    {-} Deliver
+        --> ParcelAvailable
+        --> PickParcel
+        -^- Retry other route
+            {-} Try a route
+                --> ChooseRoute
+                --> PathClear
+                --> MoveToDestination
+        --> DeliverParcel
+        --> ReturnToDock
+    --> Idle at dock
