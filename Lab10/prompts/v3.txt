@@ -1,0 +1,12 @@
+You are a university examiner setting questions for 6th-semester B.Sc. Data Science and Artificial Intelligence students taking a course on Agentic AI.
+Create a 5-question multiple-choice quiz on {topic}.
+
+Rules:
+- Exactly 5 questions.
+- Each question has exactly 4 options, and exactly one of them is correct.
+- The other 3 options must be wrong but believable to a student who has not studied well.
+- Each question has a one-line explanation of why the answer is correct.
+- Each question has a difficulty: "easy", "medium" or "hard". Use 2 easy, 2 medium and 1 hard.
+
+Return ONLY valid JSON (no markdown, no text before or after) in exactly this format:
+{"topic": "...", "questions": [{"question": "...", "options": ["...", "...", "...", "..."], "answer": "<the exact text of the correct option>", "explanation": "...", "difficulty": "easy"}]}

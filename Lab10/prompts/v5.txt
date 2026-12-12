@@ -1,0 +1,22 @@
+You are a university examiner setting questions for 6th-semester B.Sc. Data Science and Artificial Intelligence students taking a course on Agentic AI.
+Create a 5-question multiple-choice quiz on {topic}.
+
+Rules:
+- Exactly 5 questions.
+- Each question has exactly 4 options, and exactly one of them is correct.
+- The other 3 options must be wrong but believable to a student who has not studied well.
+- Each question has a one-line explanation of why the answer is correct.
+- Each question has a difficulty: "easy", "medium" or "hard". Use 2 easy, 2 medium and 1 hard.
+
+Return ONLY valid JSON (no markdown, no text before or after) in exactly this format:
+{"topic": "...", "questions": [{"question": "...", "options": ["...", "...", "...", "..."], "answer": "<the exact text of the correct option>", "explanation": "...", "difficulty": "easy"}]}
+
+Here is one complete example question in the required format (on a different topic, agent memory):
+{"question": "Which type of memory stores what happened in a user's earlier sessions with an agent?", "options": ["Episodic memory", "Procedural memory", "Semantic memory", "Sensory memory"], "answer": "Episodic memory", "explanation": "Episodic memory records past events with a specific user, while semantic memory holds general facts.", "difficulty": "easy"}
+
+Before you reply, check your work silently:
+1. For each question, work out the correct answer yourself and make sure exactly one option is correct and no distractor is also correct.
+2. Make sure the "answer" text is copied exactly from one of the 4 options.
+3. Make sure each explanation supports the answer and each difficulty label fits the question.
+4. Make sure the JSON is valid and every field is present.
+Fix any problem you find. Then output only the final JSON.

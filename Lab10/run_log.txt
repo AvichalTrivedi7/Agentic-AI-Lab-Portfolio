@@ -1,0 +1,112 @@
+v1 | CrewAI processes (sequential and hierarc | run 1 | 3013 chars
+v1 | CrewAI processes (sequential and hierarc | run 2 | 3285 chars
+v1 | CrewAI processes (sequential and hierarc | run 3 | 3170 chars
+v1 | behavior trees (sequences, selectors and | run 1 | 2599 chars
+  [retry] APIConnectionError, waiting 20 s
+v1 | behavior trees (sequences, selectors and | run 2 | 2508 chars
+v1 | behavior trees (sequences, selectors and | run 3 | 2451 chars
+v1 | retrieval-augmented generation (RAG)     | run 1 | 3818 chars
+v1 | retrieval-augmented generation (RAG)     | run 2 | 3555 chars
+v1 | retrieval-augmented generation (RAG)     | run 3 | 2338 chars
+v1 | PEAS descriptions of agents              | run 1 | 3037 chars
+v1 | PEAS descriptions of agents              | run 2 | 2047 chars
+v1 | PEAS descriptions of agents              | run 3 | 2575 chars
+v1 | reactive versus deliberative agents      | run 1 | 2743 chars
+v1 | reactive versus deliberative agents      | run 2 | 3238 chars
+  [retry] RateLimitError, waiting 20 s
+v1 | reactive versus deliberative agents      | run 3 | 2631 chars
+v2 | CrewAI processes (sequential and hierarc | run 1 | 4865 chars
+v2 | CrewAI processes (sequential and hierarc | run 2 | 4690 chars
+v2 | CrewAI processes (sequential and hierarc | run 3 | 5082 chars
+v2 | behavior trees (sequences, selectors and | run 1 | 5459 chars
+v2 | behavior trees (sequences, selectors and | run 2 | 4026 chars
+v2 | behavior trees (sequences, selectors and | run 3 | 5247 chars
+v2 | retrieval-augmented generation (RAG)     | run 1 | 5015 chars
+v2 | retrieval-augmented generation (RAG)     | run 2 | 5601 chars
+v2 | retrieval-augmented generation (RAG)     | run 3 | 4384 chars
+v2 | PEAS descriptions of agents              | run 1 | 4633 chars
+v2 | PEAS descriptions of agents              | run 2 | 4074 chars
+v2 | PEAS descriptions of agents              | run 3 | 4521 chars
+v2 | reactive versus deliberative agents      | run 1 | 4500 chars
+v2 | reactive versus deliberative agents      | run 2 | 4596 chars
+v2 | reactive versus deliberative agents      | run 3 | 3992 chars
+v3 | CrewAI processes (sequential and hierarc | run 1 | 3269 chars
+v3 | CrewAI processes (sequential and hierarc | run 2 | 3527 chars
+v3 | CrewAI processes (sequential and hierarc | run 3 | 3335 chars
+v3 | behavior trees (sequences, selectors and | run 1 | 3513 chars
+v3 | behavior trees (sequences, selectors and | run 2 | 3696 chars
+v3 | behavior trees (sequences, selectors and | run 3 | 3466 chars
+v3 | retrieval-augmented generation (RAG)     | run 1 | 3633 chars
+v3 | retrieval-augmented generation (RAG)     | run 2 | 4085 chars
+v3 | retrieval-augmented generation (RAG)     | run 3 | 3628 chars
+v3 | PEAS descriptions of agents              | run 1 | 3259 chars
+v3 | PEAS descriptions of agents              | run 2 | 3705 chars
+v3 | PEAS descriptions of agents              | run 3 | 2547 chars
+v3 | reactive versus deliberative agents      | run 1 | 4507 chars
+v3 | reactive versus deliberative agents      | run 2 | 3396 chars
+v3 | reactive versus deliberative agents      | run 3 | 3569 chars
+v4 | CrewAI processes (sequential and hierarc | run 1 | 3393 chars
+v4 | CrewAI processes (sequential and hierarc | run 2 | 3570 chars
+v4 | CrewAI processes (sequential and hierarc | run 3 | 4087 chars
+v4 | behavior trees (sequences, selectors and | run 1 | 3069 chars
+v4 | behavior trees (sequences, selectors and | run 2 | 3292 chars
+v4 | behavior trees (sequences, selectors and | run 3 | 3643 chars
+v4 | retrieval-augmented generation (RAG)     | run 1 | 3365 chars
+v4 | retrieval-augmented generation (RAG)     | run 2 | 3797 chars
+v4 | retrieval-augmented generation (RAG)     | run 3 | 3049 chars
+v4 | PEAS descriptions of agents              | run 1 | 3451 chars
+v4 | PEAS descriptions of agents              | run 2 | 3008 chars
+v4 | PEAS descriptions of agents              | run 3 | 3128 chars
+v4 | reactive versus deliberative agents      | run 1 | 3468 chars
+v4 | reactive versus deliberative agents      | run 2 | 3083 chars
+v4 | reactive versus deliberative agents      | run 3 | 3527 chars
+v5 | CrewAI processes (sequential and hierarc | run 1 | 3045 chars
+v5 | CrewAI processes (sequential and hierarc | run 2 | 3405 chars
+v5 | CrewAI processes (sequential and hierarc | run 3 | 3159 chars
+v5 | behavior trees (sequences, selectors and | run 1 | 2714 chars
+v5 | behavior trees (sequences, selectors and | run 2 | 3137 chars
+v5 | behavior trees (sequences, selectors and | run 3 | 2739 chars
+v5 | retrieval-augmented generation (RAG)     | run 1 | 3734 chars
+  [retry] APITimeoutError, waiting 20 s
+v5 | retrieval-augmented generation (RAG)     | run 2 | 3971 chars
+v5 | retrieval-augmented generation (RAG)     | run 3 | 3706 chars
+v5 | PEAS descriptions of agents              | run 1 | 3488 chars
+v5 | PEAS descriptions of agents              | run 2 | 2811 chars
+v5 | PEAS descriptions of agents              | run 3 | 3257 chars
+v5 | reactive versus deliberative agents      | run 1 | 3648 chars
+v5 | reactive versus deliberative agents      | run 2 | 3273 chars
+v5 | reactive versus deliberative agents      | run 3 | 3118 chars
+Automatic check pass rate per version (all 15 outputs):
+  v1: 0/15 pass   (valid JSON 0, without code fences 15)
+  v2: 0/15 pass   (valid JSON 0, without code fences 15)
+  v3: 13/15 pass   (valid JSON 14, without code fences 15)
+  v4: 13/15 pass   (valid JSON 13, without code fences 15)
+  v5: 13/15 pass   (valid JSON 14, without code fences 15)
+judge v1 | CrewAI processes (sequential and hierarc | 5 5 5 1 1
+judge v1 | behavior trees (sequences, selectors and | 5 5 5 1 1
+judge v1 | retrieval-augmented generation (RAG)     | 5 5 5 1 1
+judge v1 | PEAS descriptions of agents              | 3 3 5 1 1
+judge v1 | reactive versus deliberative agents      | 5 5 5 1 1
+judge v2 | CrewAI processes (sequential and hierarc | 5 5 5 3 1
+judge v2 | behavior trees (sequences, selectors and | 5 5 5 3 1
+judge v2 | retrieval-augmented generation (RAG)     | 5 5 5 3 1
+  [retry] APIConnectionError, waiting 20 s
+  [retry] APIConnectionError, waiting 40 s
+judge v2 | PEAS descriptions of agents              | 5 5 5 3 1
+judge v2 | reactive versus deliberative agents      | 5 5 5 3 1
+judge v3 | CrewAI processes (sequential and hierarc | 5 5 5 5 3
+judge v3 | behavior trees (sequences, selectors and | 5 5 5 4 5
+judge v3 | retrieval-augmented generation (RAG)     | 5 5 5 5 5
+judge v3 | PEAS descriptions of agents              | 3 3 5 5 5
+  [retry] APIConnectionError, waiting 20 s
+judge v3 | reactive versus deliberative agents      | 5 5 5 4 5
+judge v4 | CrewAI processes (sequential and hierarc | 5 5 5 5 5
+judge v4 | behavior trees (sequences, selectors and | 5 5 5 5 5
+judge v4 | retrieval-augmented generation (RAG)     | 5 5 5 5 5
+judge v4 | PEAS descriptions of agents              | 5 5 5 5 3
+judge v4 | reactive versus deliberative agents      | 5 5 5 4 5
+judge v5 | CrewAI processes (sequential and hierarc | 5 5 5 5 5
+judge v5 | behavior trees (sequences, selectors and | 5 5 5 5 5
+judge v5 | retrieval-augmented generation (RAG)     | 5 5 5 5 5
+judge v5 | PEAS descriptions of agents              | 5 5 5 5 3
+judge v5 | reactive versus deliberative agents      | 5 5 5 5 5
